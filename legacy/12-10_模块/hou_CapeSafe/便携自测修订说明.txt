@@ -1,0 +1,10 @@
+便携自测修订说明
+本补丁只包含自测入口、测试脚本、使用说明和本机验证结果，十年缓存及core/data.py未改动。
+解压后，将CapeSafe目录内文件覆盖到旧统一版的同名位置；保留原cache、core、data_contract.json。
+默认：python run_selftest_portable.py
+含原始清洁NetCDF对照：python run_selftest_portable.py --source "清洁nc完整路径"
+可选 --temp-dir "项目内可写目录" --report-dir "报告目录"。
+默认临时目录.selftest_tmp和报告目录selftest_results均位于项目内；不需要提权或放宽沙箱。
+无--source时不执行源NetCDF对照，包装器会明确提示，不能把缓存自测冒称为源数据对照。
+含--source的附加测试为兼容中文路径采用内存读取，需为830MB源文件预留相应内存；不影响生产load_field的分月读取。
+本机已用项目内临时目录完成缓存自测与18组源数值对照，均通过。其他运行环境仍以实际结果为准。

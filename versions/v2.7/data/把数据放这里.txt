@@ -1,0 +1,6 @@
+代码版不含数据（约 1 GB）。用零安装便携版最省事；或手动放置：
+  data/raw/cmems_wave_2016.nc … cmems_wave_2025.nc   （约 261 MB）
+  data/clean/capesafe_clean_2016_2025.nc             （约 792 MB）
+  data/geo/world_110m.json（随包已给）
+  cache/thresholds_cmems_2016_2025.npz（随包已给）
+或设置环境变量 CAPESAFE_DATA_DIR 指向数据包根目录。

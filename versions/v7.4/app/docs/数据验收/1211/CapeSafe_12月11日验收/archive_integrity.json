@@ -1,0 +1,77 @@
+{
+  "package": "C:\\Users\\34184\\Desktop\\大挑喵\\交付文件\\CapeSafe_统一版_含便携自测_完整包.zip",
+  "CRC": "passed",
+  "cache_files": [
+    {
+      "year": 2016,
+      "rows": 4554504,
+      "bytes": 61349537,
+      "sha256_match": true
+    },
+    {
+      "year": 2017,
+      "rows": 4542060,
+      "bytes": 61199061,
+      "sha256_match": true
+    },
+    {
+      "year": 2018,
+      "rows": 4542060,
+      "bytes": 61191720,
+      "sha256_match": true
+    },
+    {
+      "year": 2019,
+      "rows": 4542060,
+      "bytes": 61266104,
+      "sha256_match": true
+    },
+    {
+      "year": 2020,
+      "rows": 4554504,
+      "bytes": 61345703,
+      "sha256_match": true
+    },
+    {
+      "year": 2021,
+      "rows": 4542060,
+      "bytes": 61185545,
+      "sha256_match": true
+    },
+    {
+      "year": 2022,
+      "rows": 4542060,
+      "bytes": 61246372,
+      "sha256_match": true
+    },
+    {
+      "year": 2023,
+      "rows": 4542060,
+      "bytes": 61172361,
+      "sha256_match": true
+    },
+    {
+      "year": 2024,
+      "rows": 4554504,
+      "bytes": 61517302,
+      "sha256_match": true
+    },
+    {
+      "year": 2025,
+      "rows": 4542060,
+      "bytes": 61221991,
+      "sha256_match": true
+    }
+  ],
+  "total_rows": 45457932,
+  "total_bytes": 612695696,
+  "source_evidence": "matches annual cache hashes previously fully compared with clean NetCDF",
+  "source_sha256_match": true,
+  "source_sha256": "bf70939dec401a5aa67c238a83019dae1970b5d43942588e449d0caca8dc4044",
+  "code_matches_workspace": {
+    "core/data.py": true,
+    "run_selftest_portable.py": true,
+    "scripts/test_unified_data.py": true,
+    "scripts/check_cached_interface.py": true
+  }
+}

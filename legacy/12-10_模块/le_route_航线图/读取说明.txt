@@ -1,0 +1,9 @@
+使用xarray.open_dataset打开capesafe_clean_2016_2025.nc。
+主变量swh/mwp/mwd/u10/v10，维度(time,lat,lon)。
+mwp是Tm02。缺测保留NaN。风场已在0.2度网格与海浪对齐。
+地图月均可对swh等沿time求mean(skipna=True)；mwd必须用mwd_sin/mwd_cos的平均向量求角度。
+使用valid_wave_wind选择五变量共同有效格点。面积统计需cos(lat)权重。
+不要把月平均场用于P95/P99。
+Windows中文目录下若netCDF4无法打开，可先复制到系统英文临时目录再读取。
+本次交付为NetCDF，没有更改现有core/data.py或声称已经制作parquet缓存。
+复现：python merge_decade.py 原始数据包目录 新输出目录。需numpy、xarray、netCDF4。输出目录已有最终nc时会停止，避免覆盖。

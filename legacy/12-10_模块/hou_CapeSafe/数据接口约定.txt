@@ -1,0 +1,36 @@
+CapeSafe 统一版数据接口约定 2026年12月10日
+
+调用
+from core.data import load_field, available_years, field_stats, clear_field_cache
+field = load_field(2025, 1, 'swh')
+maximum = load_field(2025, 1, 'swh', agg='max')
+years = available_years()
+summary = field_stats(2025, 1, 'swh')
+
+保留原三参数调用，第四参数agg可为mean或max。load_field返回DataArray(lat,lon)，61乘51，纬度-42至-30、经度15至25，均升序。
+主变量swh(m)、mwp(Tm02，s)、mwd(平均波浪来向，degree)、u10/v10(m/s)。mwp不是Tm-1或Tp。
+海浪CMEMS原0.2度，风场ERA5原0.25度，风分量已双线性插值到海浪网格，不提高原始风场有效分辨率。
+
+mean返回月平均二维场，mwd按圆平均，合成向量接近零返回NaN。
+max返回月内逐格点最大值，mwd无最大值定义，返回None。
+缺失年份、错误参数、损坏文件、不完整时次或网格行返回None，并保留必要日志；不是把缺测填0。
+available_years仅表示文件结构和口径可读，不替代完整年度质量验收。
+field_stats统计当前月场有效格点的cos(lat)面积加权均值、最大、最小及有效格点数。
+波向区域均值为面积加权圆平均，角度最大最小为NaN；方向退化或没有有效格点时均值NaN或返回None。
+风场全网格有效，统计范围可能比海浪有效区域更大。跨变量比较时需统一有效海域。
+月均风分量的模不等于月平均风速，先逐时次算风速再统计。
+
+缓存列time/lat/lon/swh/mwp/mwd/u10/v10。完整十年时间轴保留，UTC每日00/06/12/18。
+2016至2025十个文件，共14612时次、45457932行、612695696字节；各年大小及SHA256见cache/manifest.json。
+读取采用月份筛选、只取目标变量，lru只缓存月场。缓存键包含绝对路径、文件大小、修改时间及数据口径文件版本。
+新增、替换文件可直接读取新版本；clear_field_cache可主动清缓存。返回副本，修改不污染后续结果。
+
+兼容两套原缓存格式
+本包使用原已逐值核验的按月row group缓存，不改数据值。
+可将鱼版十个同名缓存放入cache/，但必须同时保留根目录data_contract.json和本版core/。
+若parquet含capesafe元数据，使用其口径；没有该元数据时，使用项目显式数据口径文件，绝不凭mwp列名推断周期。
+这一口径仅适用于已对照验证的CMEMS Tm02加ERA5风数据，不应套用到其他产品。
+兼容可读不等于任意外部parquet内容已验证。
+
+B计算逐格点P95/P99需直接读完整parquet时间序列，不能用月平均场或月最大场代替原六小时时次。
+均值、阈值、风险等方法的科学验收由对应模块继续完成；本包不含B/C模块的修改。

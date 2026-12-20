@@ -1,0 +1,145 @@
+{
+  "cases": [
+    {
+      "year": 2016,
+      "month": 1,
+      "var": "swh",
+      "first_function_call_seconds": 0.04845,
+      "lru_cached_seconds": 0.000409
+    },
+    {
+      "year": 2017,
+      "month": 1,
+      "var": "mwp",
+      "first_function_call_seconds": 0.028303,
+      "lru_cached_seconds": 0.000515
+    },
+    {
+      "year": 2018,
+      "month": 1,
+      "var": "mwd",
+      "first_function_call_seconds": 0.031595,
+      "lru_cached_seconds": 0.000403
+    },
+    {
+      "year": 2019,
+      "month": 1,
+      "var": "u10",
+      "first_function_call_seconds": 0.026198,
+      "lru_cached_seconds": 0.000431
+    },
+    {
+      "year": 2020,
+      "month": 1,
+      "var": "v10",
+      "first_function_call_seconds": 0.026103,
+      "lru_cached_seconds": 0.000406
+    },
+    {
+      "year": 2021,
+      "month": 1,
+      "var": "swh",
+      "first_function_call_seconds": 0.027182,
+      "lru_cached_seconds": 0.000483
+    },
+    {
+      "year": 2022,
+      "month": 1,
+      "var": "mwp",
+      "first_function_call_seconds": 0.025421,
+      "lru_cached_seconds": 0.000375
+    },
+    {
+      "year": 2023,
+      "month": 1,
+      "var": "mwd",
+      "first_function_call_seconds": 0.027607,
+      "lru_cached_seconds": 0.000702
+    },
+    {
+      "year": 2024,
+      "month": 1,
+      "var": "u10",
+      "first_function_call_seconds": 0.023171,
+      "lru_cached_seconds": 0.000372
+    },
+    {
+      "year": 2025,
+      "month": 1,
+      "var": "v10",
+      "first_function_call_seconds": 0.02436,
+      "lru_cached_seconds": 0.000598
+    },
+    {
+      "year": 2025,
+      "month": 1,
+      "var": "swh",
+      "first_function_call_seconds": 0.028935,
+      "lru_cached_seconds": 0.000399
+    },
+    {
+      "year": 2025,
+      "month": 1,
+      "var": "mwp",
+      "first_function_call_seconds": 0.023884,
+      "lru_cached_seconds": 0.000425
+    },
+    {
+      "year": 2025,
+      "month": 1,
+      "var": "mwd",
+      "first_function_call_seconds": 0.030168,
+      "lru_cached_seconds": 0.000381
+    },
+    {
+      "year": 2025,
+      "month": 1,
+      "var": "u10",
+      "first_function_call_seconds": 0.024457,
+      "lru_cached_seconds": 0.000385
+    },
+    {
+      "year": 2016,
+      "month": 2,
+      "var": "swh",
+      "first_function_call_seconds": 0.024477,
+      "lru_cached_seconds": 0.000396
+    },
+    {
+      "year": 2020,
+      "month": 2,
+      "var": "u10",
+      "first_function_call_seconds": 0.024506,
+      "lru_cached_seconds": 0.000361
+    },
+    {
+      "year": 2024,
+      "month": 2,
+      "var": "mwd",
+      "first_function_call_seconds": 0.028596,
+      "lru_cached_seconds": 0.000388
+    },
+    {
+      "year": 2025,
+      "month": 12,
+      "var": "swh",
+      "first_function_call_seconds": 0.024797,
+      "lru_cached_seconds": 0.000441
+    }
+  ],
+  "all_numerical_comparisons": "passed",
+  "synthetic_edge_cases": [
+    "359/1 degree circular mean",
+    "incomplete month rejected"
+  ],
+  "other_checks": [
+    "missing year returns None",
+    "invalid month/variable returns None",
+    "caller mutation does not contaminate cached field"
+  ],
+  "max_first_function_call_seconds": 0.04845,
+  "performance_scope": "local machine, Python lru cleared for first call, OS filesystem cache not flushed; not a promise for other machines",
+  "under_2_seconds": true,
+  "source_file": "C:\\Users\\34184\\Desktop\\\u5927\u6311\u55b5\\\u4ea4\u4ed8\u6587\u4ef6\\\u5341\u5e74\u98ce\u6d6a\u6e05\u6d01\u6570\u636e_2016-2025\\capesafe_clean_2016_2025.nc",
+  "source_reader": "netCDF4 in-memory, no system temporary file; source file size contributes to RAM use"
+}

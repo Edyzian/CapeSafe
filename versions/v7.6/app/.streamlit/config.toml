@@ -1,0 +1,18 @@
+[server]
+enableStaticServing = true
+showEmailPrompt = false
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = true
+
+[theme]
+base = "dark"
+primaryColor = "#4FE0CD"
+backgroundColor = "#06131D"
+secondaryBackgroundColor = "#0B2231"
+textColor = "#EAF6F8"
+font = "sans serif"

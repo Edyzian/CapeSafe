@@ -1,0 +1,21 @@
+# CapeSafe version archive - do not commit data/runtime/office artifacts
+*.nc
+*.zip
+*.7z
+*.docx
+*.pdf
+*.pptx
+*.mp4
+*.pyc
+__pycache__/
+cache/
+**/cache/
+**/data/raw/*.nc
+**/data/clean/*.nc
+**/data/out/
+.staging/
+.venv/
+python/
+runtime/
+启动日志.txt
+*.log

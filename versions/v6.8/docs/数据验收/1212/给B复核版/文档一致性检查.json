@@ -1,0 +1,9 @@
+{
+  "annual_rows": 10,
+  "field_rows": 6,
+  "source_stats_recomputed": true,
+  "old_values_match_display_rounding": true,
+  "document_CSV_totals_consistent": true,
+  "point_example_run": true,
+  "originals_preserved": true
+}

@@ -1,0 +1,11 @@
+12月12日 给B的交付 复核版
+
+先读字段说明Markdown，再查看变量范围CSV；数据核对Markdown与年度CSV用于记录留档。
+CSV为UTF-8带BOM。missing_fraction是0—1；missing_percent是0—100；原始有限值极值不经过人工舍入。
+统计范围CSV含5个缓存列和1个明确标注的派生风速。字段说明包含time/lat/lon类型及全部方向、周期、阈值口径。
+复核证据JSON含完整计数、原文件哈希；修订对照指出改动及证据范围。
+B_读取与口径示例.py已实际运行。复核脚本复算所有缓存，不导入或改写B算法。
+本包仅含文档与核验证据，不重复包含613MB缓存。仍配套现有统一版完整缓存包。
+原文档在鱼原目录保留，本包四份复核版作为本次推荐交接记录。
+
+复核脚本换电脑可配置：python audit_B_handoff_20261212.py --cache 缓存目录 --input-docs 原四份文件目录 --contract 统一包/data_contract.json --verified-manifest 统一包/cache/manifest.json --output 新复核目录。需要numpy、pandas、pyarrow。核验将输出CSV与证据JSON；Markdown说明为本次审定版本，数据改变后应重新审阅。

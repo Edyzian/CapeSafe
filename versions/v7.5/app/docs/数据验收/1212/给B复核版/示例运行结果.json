@@ -1,0 +1,14 @@
+{
+  "point": {
+    "lat": -40.0,
+    "lon": 20.0
+  },
+  "time_samples": 14612,
+  "joint_samples": 14612,
+  "p95_swh_m": 6.119999885559082,
+  "p95_wind_speed_m_s": 16.01426837655239,
+  "period_definition": "Tm02; not Tp or Tm-1",
+  "example_first_from_relative_heading_deg": -104.19000244140625,
+  "example_first_propagation_relative_heading_deg": 75.80999755859375,
+  "scope": "One-point, ten-year linear sample quantiles, not a full threshold grid or validated risk model"
+}

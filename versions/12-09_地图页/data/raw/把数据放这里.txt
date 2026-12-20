@@ -1,0 +1,5 @@
+把 A 组数据包的 cmems_wave_2016.nc … cmems_wave_2025.nc 复制到本目录。
+也可以把整个数据包解压到项目根目录，程序会自动识别下面两种布局：
+  1) data/raw/cmems_wave_YYYY.nc
+  2) 01_海浪_CMEMS/YYYY/cmems_wave_YYYY.nc
+或设置环境变量 CAPESAFE_DATA_DIR 指向数据包根目录。

@@ -1,0 +1,170 @@
+{
+  "created_at_china": "2026-12-08T16:21:28.678606+08:00",
+  "files": [
+    {
+      "path": "data/raw/cmems_wave_2016.nc",
+      "bytes": 27362441,
+      "year": 2016,
+      "time_samples": 1464,
+      "missing_fraction": {
+        "swh": 0.24879459980713597,
+        "mwp": 0.24879459980713597,
+        "mwd": 0.24879459980713597
+      },
+      "complete_6_hour_axis": true,
+      "sha256": "1328de9ecc3cefa79ecbb52f2e7571600e9416064b195e9bdbd3df3faf07bc17"
+    },
+    {
+      "path": "data/raw/cmems_wave_2017.nc",
+      "bytes": 27287761,
+      "year": 2017,
+      "time_samples": 1460,
+      "missing_fraction": {
+        "swh": 0.24879459980713597,
+        "mwp": 0.24879459980713597,
+        "mwd": 0.24879459980713597
+      },
+      "complete_6_hour_axis": true,
+      "sha256": "d1c8427a125a18844768f282c6656d16111c6fbadbcb5580788ecf40b8dc1261"
+    },
+    {
+      "path": "data/raw/cmems_wave_2018.nc",
+      "bytes": 27287761,
+      "year": 2018,
+      "time_samples": 1460,
+      "missing_fraction": {
+        "swh": 0.24879459980713597,
+        "mwp": 0.24879459980713597,
+        "mwd": 0.24879459980713597
+      },
+      "complete_6_hour_axis": true,
+      "sha256": "85d0cd8b426e2047aa4b1e38c718dd5660dab34f226e35f59ad257539fa07d3f"
+    },
+    {
+      "path": "data/raw/cmems_wave_2019.nc",
+      "bytes": 27287761,
+      "year": 2019,
+      "time_samples": 1460,
+      "missing_fraction": {
+        "swh": 0.24879459980713597,
+        "mwp": 0.24879459980713597,
+        "mwd": 0.24879459980713597
+      },
+      "complete_6_hour_axis": true,
+      "sha256": "94fccb488be3adcbc4aa48ea9a07665530774b6cbd2da827a6e69db727634ab4"
+    },
+    {
+      "path": "data/raw/cmems_wave_2020.nc",
+      "bytes": 27362441,
+      "year": 2020,
+      "time_samples": 1464,
+      "missing_fraction": {
+        "swh": 0.24879459980713597,
+        "mwp": 0.24879459980713597,
+        "mwd": 0.24879459980713597
+      },
+      "complete_6_hour_axis": true,
+      "sha256": "a904c58b56c9533d926953f92753f9462c438c4aedefb77bad2a8d089f589b87"
+    },
+    {
+      "path": "data/raw/cmems_wave_2021.nc",
+      "bytes": 27287761,
+      "year": 2021,
+      "time_samples": 1460,
+      "missing_fraction": {
+        "swh": 0.24879459980713597,
+        "mwp": 0.24879459980713597,
+        "mwd": 0.24879459980713597
+      },
+      "complete_6_hour_axis": true,
+      "sha256": "a54b21019d8568eab3701c881cf68fa0e77a844b44fa58df9436e73315b157f2"
+    },
+    {
+      "path": "data/raw/cmems_wave_2022.nc",
+      "bytes": 27287761,
+      "year": 2022,
+      "time_samples": 1460,
+      "missing_fraction": {
+        "swh": 0.24879459980713597,
+        "mwp": 0.24879459980713597,
+        "mwd": 0.24879459980713597
+      },
+      "complete_6_hour_axis": true,
+      "sha256": "a8ad35efb7522d03e90015498abc382d69f60ae6933ed3d4c0e4c1bfa4d5b0fe"
+    },
+    {
+      "path": "data/raw/cmems_wave_2023.nc",
+      "bytes": 27287761,
+      "year": 2023,
+      "time_samples": 1460,
+      "missing_fraction": {
+        "swh": 0.24879459980713597,
+        "mwp": 0.24879459980713597,
+        "mwd": 0.24879459980713597
+      },
+      "complete_6_hour_axis": true,
+      "sha256": "70cc2ae555e538ff32d00450e3637cae217963ad45cf8461faf71253e59dc820"
+    },
+    {
+      "path": "data/raw/cmems_wave_2024.nc",
+      "bytes": 27362441,
+      "year": 2024,
+      "time_samples": 1464,
+      "missing_fraction": {
+        "swh": 0.24879459980713597,
+        "mwp": 0.24879459980713597,
+        "mwd": 0.24879459980713597
+      },
+      "complete_6_hour_axis": true,
+      "sha256": "9b9e438266676721a55d8bdf5e064cc86bc443b4584b4dce15917c400b75791a"
+    },
+    {
+      "path": "data/raw/cmems_wave_2025.nc",
+      "bytes": 27287761,
+      "year": 2025,
+      "time_samples": 1460,
+      "missing_fraction": {
+        "swh": 0.24879459980713597,
+        "mwp": 0.24879459980713597,
+        "mwd": 0.24879459980713597
+      },
+      "complete_6_hour_axis": true,
+      "sha256": "ac9a234e50f9ebfc7d8c240cdf9f7b0ae55c8d8464a45bd9a4ea1c1a5ef856e6"
+    },
+    {
+      "path": "data/out/cmems_qc_report.txt",
+      "bytes": 1259,
+      "sha256": "f61a17d461edec31586532171e90169355e3c150a22398029c6ff2993d336c34"
+    },
+    {
+      "path": "data/out/cmems_stats_grids.nc",
+      "bytes": 156137,
+      "sha256": "bd2d3f03e25a082d0c1d0bf95f63dac5e4af0197172bb0676377f55080230207"
+    },
+    {
+      "path": "data/out/cmems_stats_monthly.csv",
+      "bytes": 502,
+      "sha256": "e768d2ae9d985f13deaf8a9563a790b8371da220dc44d67b67b5722924390f76"
+    },
+    {
+      "path": "data/out/cmems_stats_yearly.csv",
+      "bytes": 634,
+      "sha256": "077fde732da2c3ae1f8b8a4ecbb1851051475ed4688a16b5d7ef089a084aa56a"
+    },
+    {
+      "path": "参考对照/数据源说明与对照口径.md",
+      "bytes": 2071,
+      "sha256": "f42a0cda233d84f604485b89d3bd6779d674477abf37b7734fd8bea0fd93b484"
+    },
+    {
+      "path": "参考对照/compare_2025_fixed.csv",
+      "bytes": 269,
+      "sha256": "26dd7169a557fd86c3aaa82cd56bc0637d12c7026a975b336e28699bb9dc04b5"
+    },
+    {
+      "path": "参考对照/compare_monthly_2025.csv",
+      "bytes": 316,
+      "sha256": "a497dbb409c53d104200a1516ebe6acd74d4286ea78e9eb4d16aeaaa522847b3"
+    }
+  ]
+}

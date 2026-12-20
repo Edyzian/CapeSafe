@@ -1,0 +1,231 @@
+[
+  {
+    "date": "2026-02-28",
+    "ship": "MW Leo",
+    "ship_type": "货船（具体船型待核实）",
+    "time_text": "28日晚求救；3月1日凌晨沉没",
+    "location": "莫塞尔湾以南约80海里",
+    "lon": null,
+    "lat": null,
+    "lost": null,
+    "damaged": null,
+    "other": "船体进水后沉没；12人获救、1人死亡、5人失踪（截至2026-03-02通报）",
+    "weather": "政府通报未确认海浪为进水原因",
+    "route": "德班→尼日利亚",
+    "source": "南非交通部2026-03-02通报",
+    "links": [
+      "https://www.transport.gov.za/wp-content/uploads/2023/02/maritime_incident_statement2026.pdf"
+    ],
+    "status": "航行中",
+    "sheet": "非集装箱船"
+  },
+  {
+    "date": "2024-10-02",
+    "ship": "MSC Taranto",
+    "ship_type": "集装箱船；约14,036 TEU",
+    "time_text": "01:00—04:00，当地时间",
+    "location": "莫塞尔湾与Stillbaai之间外海",
+    "lon": null,
+    "lat": null,
+    "lost": 5,
+    "damaged": null,
+    "other": "货箱落海",
+    "weather": "事故通报未给出事发点实测浪高\n海浪作用尚未证实，待卫星匹配及进一步查证。",
+    "route": "驶往科伦坡",
+    "source": "SAMSA事故通报\nOffen Group船队资料",
+    "links": [
+      "https://blog.samsa.org.za/2024/10/04/search-on-for-more-containers-fallen-off-a-cargo-vessel-sailing-past-south-africa-this-week-samsa/",
+      "https://offengroup.de/fleet"
+    ],
+    "status": "航行中",
+    "sheet": "集装箱船_2014年后"
+  },
+  {
+    "date": "2024-09-30",
+    "ship": "COSCO PRINCE RUPERT",
+    "ship_type": "集装箱船；约8,500 TEU",
+    "time_text": "约18:05；调查摘要未明确时区",
+    "location": "南非东岸外海；精确位置未披露",
+    "lon": null,
+    "lat": null,
+    "lost": null,
+    "damaged": null,
+    "other": "1人死亡、多人受伤；艏部水手长仓进水",
+    "weather": "海况由中等转为粗浪；连续大浪越过船艏",
+    "route": "新加坡→桑托斯",
+    "source": "香港海事处事故调查摘要\n汉堡港船舶资料",
+    "links": [
+      "https://www.mardep.gov.hk/filemanager/en/share/publications/pdf/reports/mai240930.pdf",
+      "https://www.hafen-hamburg.de/en/vessels/cosco-prince-rupert-30708/"
+    ],
+    "status": "航行中",
+    "sheet": "集装箱船_2014年后"
+  },
+  {
+    "date": "2024-08-28",
+    "ship": "MSC Antonia",
+    "ship_type": "集装箱船；约7,000 TEU",
+    "time_text": "28日；更精确时刻待查",
+    "location": "圣约翰港东北约29海里",
+    "lon": null,
+    "lat": null,
+    "lost": 46,
+    "damaged": 305,
+    "other": "集装箱受损",
+    "weather": "SAMSA称遭严重冬季恶劣天气",
+    "route": "科伦坡→纽约",
+    "source": "SAMSA事故通报\nThe Maritime Executive船舶资料",
+    "links": [
+      "https://blog.samsa.org.za/2024/09/03/search-on-for-containers-lost-overboard-off-south-africas-indian-ocean-samsa/",
+      "https://maritime-executive.com/index.php/article/msc-boxship-becomes-third-in-2024-to-lose-boxes-overboard-off-south-africa"
+    ],
+    "status": "航行中",
+    "sheet": "集装箱船_2014年后"
+  },
+  {
+    "date": "2024-08-15",
+    "ship": "CMA CGM Belem",
+    "ship_type": "集装箱船；约13,200 TEU",
+    "time_text": "约19:30，当地时间",
+    "location": "理查兹湾外约10海里",
+    "lon": null,
+    "lat": null,
+    "lost": 99,
+    "damaged": null,
+    "other": "箱垛坍塌",
+    "weather": "船公司报告事故；SAMSA称当晚遭恶劣天气",
+    "route": "新加坡→里约热内卢",
+    "source": "CMA CGM船公司通报；SAMSA\nOffshore Energy船舶资料",
+    "links": [
+      "https://www.cma-cgm.com/local/brazil/news/607/customer-advisory-cma-cgm-belem-incident-seas-2-service",
+      "https://www.offshore-energy.biz/cma-cgm-takes-delivery-of-13k-teu-lng-dual-fuel-cma-cgm-belem/"
+    ],
+    "status": "航行中",
+    "sheet": "集装箱船_2014年后"
+  },
+  {
+    "date": "2024-07-09",
+    "ship": "CMA CGM Benjamin Franklin",
+    "ship_type": "集装箱船；约18,000 TEU",
+    "time_text": "9日上午；更精确时刻待查",
+    "location": "德班以南约40海里",
+    "lon": null,
+    "lat": null,
+    "lost": 44,
+    "damaged": 30,
+    "other": "箱垛坍塌\n受损30箱仅见原表，尚待独立核实。",
+    "weather": "遭恶劣天气；原表所列区域浪高并非已证实的船位实测浪高",
+    "route": "驶往西欧；始发港待查",
+    "source": "SAMSA事故通报；原表\nCMA CGM船舶资料",
+    "links": [
+      "https://blog.samsa.org.za/2024/07/18/malta-flagged-ultra-large-container-vessel-sails-off-algoa-bay-as-hunt-for-lost-containers-continues-on-south-africas-east-coast-samsa/",
+      "https://www.cma-cgm.com/news/1035/the-cma-cgm-benjamin-franklin-1st-18-000-teu-capacity-container-ship-to-call-a-u-s-port-has-successfully-arrived-at-the-port-of-los-angeles?cat=vessels"
+    ],
+    "status": "航行中",
+    "sheet": "集装箱船_2014年后"
+  },
+  {
+    "date": "2024-07-08",
+    "ship": "Ultra Galaxy",
+    "ship_type": "普通货船；长约124.56米",
+    "time_text": "8日约03:00求救；9日22:06搁浅",
+    "location": "南非西岸Doring Bay以西约60海里发出求救；后在Duiwegat搁浅",
+    "lon": null,
+    "lat": null,
+    "lost": null,
+    "damaged": null,
+    "other": "严重横倾、18名船员弃船获救；后搁浅并造成污染风险",
+    "weather": "救援时报告浪高5—6米；初始事故涉及货物移位",
+    "route": "驶往达累斯萨拉姆",
+    "source": "SAMSA救援通报",
+    "links": [
+      "https://blog.samsa.org.za/2024/07/10/stricken-panama-flagged-cargo-ship-aground-on-south-africas-west-coast-salvage-ops-underway-to-prevent-pollution-samsa/"
+    ],
+    "status": "航行中；随后弃船",
+    "sheet": "非集装箱船"
+  },
+  {
+    "date": "2024-05-17",
+    "ship": "Lepanto",
+    "ship_type": "渔船；长约35米",
+    "time_text": "下午沉没；具体时刻待查",
+    "location": "开普敦Slangkop Point以西约34海里",
+    "lon": null,
+    "lat": null,
+    "lost": null,
+    "damaged": null,
+    "other": "船舶沉没；9人获救、11人失踪（随后被认定遇难）",
+    "weather": "原表称风大浪高3—4米；SAMSA通报未量化事发浪高\n3—4米为原表信息，官方通报未核实。",
+    "route": "",
+    "source": "SAMSA事故通报\nSAMSA船舶资料",
+    "links": [
+      "https://blog.samsa.org.za/2024/05/19/search-for-11-missing-fishermen-called-off-incident-investigation-underway-samsa/",
+      "https://blog.samsa.org.za/tag/fv-lepanto/"
+    ],
+    "status": "捕捞作业中",
+    "sheet": "非集装箱船"
+  },
+  {
+    "date": "2023-06-30",
+    "ship": "Beluga Reefer",
+    "ship_type": "冷藏货船；10,349 GT、长149.1米",
+    "time_text": "约13:50，调查报告称当地时间",
+    "location": "南非东南沿岸，旗国调查报告位置",
+    "lon": 27.93,
+    "lat": -32.043333,
+    "lost": null,
+    "damaged": null,
+    "other": "2人死亡、2人受伤；报告称无结构损坏及环境影响",
+    "weather": "SSW风20节、阵风30节；SW涌浪3—4米；多次大浪上甲板",
+    "route": "德班→伊丽莎白港",
+    "source": "巴哈马海事局调查报告",
+    "links": [
+      "https://www.bahamasmaritime.com/wp-content/uploads/2024/02/BMA-Concise-Final-Report-Beluga-Reefer-Heavy-weather-casualties.pdf"
+    ],
+    "status": "航行中",
+    "sheet": "非集装箱船"
+  },
+  {
+    "date": "2020-07-14",
+    "ship": "MSC Palak",
+    "ship_type": "集装箱船；约9,400 TEU",
+    "time_text": "23:37接报；实际落箱时刻待查",
+    "location": "Algoa Bay，Ngqura港2号锚地",
+    "lon": null,
+    "lat": null,
+    "lost": 21,
+    "damaged": null,
+    "other": "箱垛/货物损失；具体船体损害待查",
+    "weather": "13—14日风暴；SAMSA称湾内涌浪约3.5米",
+    "route": "",
+    "source": "SAMSA通报；MSC修订\n汉堡港船舶资料",
+    "links": [
+      "https://blog.samsa.org.za/2020/07/16/container-ship-under-probe-after-losing-cargo-at-sea-in-algoa-bay-during-stormy-weather-samsa/",
+      "https://www.msc.com/en/newsroom/press-releases/2020/july/update-on-msc-palak-response-operation",
+      "https://www.hafen-hamburg.de/en/vessels/msc-palak-47040/"
+    ],
+    "status": "锚泊",
+    "sheet": "集装箱船_2014年后"
+  },
+  {
+    "date": "2018-08-07",
+    "ship": "MSC Chloe",
+    "ship_type": "集装箱船；约9,411 TEU",
+    "time_text": "约23:30，当地时间",
+    "location": "德班东南偏东约21.6海里",
+    "lon": 31.431667,
+    "lat": -30.044167,
+    "lost": 13,
+    "damaged": null,
+    "other": "船体约±30°横摇；货箱落海\n另有25个货运单元（CTU）受损，是否均为集装箱待核实。",
+    "weather": "SAMSA称等待泊位时遭大涌浪冲击",
+    "route": "Ngqura→德班",
+    "source": "SAMSA事故通报\nScheepvaartwest船舶资料",
+    "links": [
+      "https://blog.samsa.org.za/2018/08/13/samsa-launches-investigation-into-lost-cargo-off-durban-coast-alert-warning-issued-to-vessels-in-the-vicinity/?amp=1",
+      "https://www.scheepvaartwest.be/CMS/index.php/containerships/8297-msc-chloe-imo-9720483"
+    ],
+    "status": "漂航等泊",
+    "sheet": "集装箱船_2014年后"
+  }
+]

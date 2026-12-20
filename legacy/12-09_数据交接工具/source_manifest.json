@@ -1,0 +1,142 @@
+[
+  {
+    "year": 2016,
+    "kind": "wave",
+    "path": "C:\\Users\\34184\\大挑\\_打包_好望角数据\\好望角数据包_2016-2025\\01_海浪_CMEMS\\2016\\cmems_wave_2016.nc",
+    "bytes": 27362441,
+    "sha256": "1328de9ecc3cefa79ecbb52f2e7571600e9416064b195e9bdbd3df3faf07bc17"
+  },
+  {
+    "year": 2016,
+    "kind": "wind",
+    "path": "C:\\Users\\34184\\大挑\\_打包_好望角数据\\好望角数据包_2016-2025\\02_风场_ERA5\\2016\\era5_wind_2016.nc",
+    "bytes": 13330521,
+    "sha256": "62b600471efe8abfea061df6c83f240f944195362309a4b3ce86acf80c4837e1"
+  },
+  {
+    "year": 2017,
+    "kind": "wave",
+    "path": "C:\\Users\\34184\\大挑\\_打包_好望角数据\\好望角数据包_2016-2025\\01_海浪_CMEMS\\2017\\cmems_wave_2017.nc",
+    "bytes": 27287761,
+    "sha256": "d1c8427a125a18844768f282c6656d16111c6fbadbcb5580788ecf40b8dc1261"
+  },
+  {
+    "year": 2017,
+    "kind": "wind",
+    "path": "C:\\Users\\34184\\大挑\\_打包_好望角数据\\好望角数据包_2016-2025\\02_风场_ERA5\\2017\\era5_wind_2017.nc",
+    "bytes": 13234136,
+    "sha256": "1a34a9cbb2b4ff5dc0321d0a5ac0d0c5312997d3fb9c18be619dec48823f7841"
+  },
+  {
+    "year": 2018,
+    "kind": "wave",
+    "path": "C:\\Users\\34184\\大挑\\_打包_好望角数据\\好望角数据包_2016-2025\\01_海浪_CMEMS\\2018\\cmems_wave_2018.nc",
+    "bytes": 27287761,
+    "sha256": "85d0cd8b426e2047aa4b1e38c718dd5660dab34f226e35f59ad257539fa07d3f"
+  },
+  {
+    "year": 2018,
+    "kind": "wind",
+    "path": "C:\\Users\\34184\\大挑\\_打包_好望角数据\\好望角数据包_2016-2025\\02_风场_ERA5\\2018\\era5_wind_2018.nc",
+    "bytes": 13371424,
+    "sha256": "ff712cfb969b10e659591f801ab4cb96512f848d46d3be3cc23313736e51a83f"
+  },
+  {
+    "year": 2019,
+    "kind": "wave",
+    "path": "C:\\Users\\34184\\大挑\\_打包_好望角数据\\好望角数据包_2016-2025\\01_海浪_CMEMS\\2019\\cmems_wave_2019.nc",
+    "bytes": 27287761,
+    "sha256": "94fccb488be3adcbc4aa48ea9a07665530774b6cbd2da827a6e69db727634ab4"
+  },
+  {
+    "year": 2019,
+    "kind": "wind",
+    "path": "C:\\Users\\34184\\大挑\\_打包_好望角数据\\好望角数据包_2016-2025\\02_风场_ERA5\\2019\\era5_wind_2019.nc",
+    "bytes": 13333665,
+    "sha256": "a52a3713c389ed5664fddb777997622c644a82f8f219be41c5cf9403ed319552"
+  },
+  {
+    "year": 2020,
+    "kind": "wave",
+    "path": "C:\\Users\\34184\\大挑\\_打包_好望角数据\\好望角数据包_2016-2025\\01_海浪_CMEMS\\2020\\cmems_wave_2020.nc",
+    "bytes": 27362441,
+    "sha256": "a904c58b56c9533d926953f92753f9462c438c4aedefb77bad2a8d089f589b87"
+  },
+  {
+    "year": 2020,
+    "kind": "wind",
+    "path": "C:\\Users\\34184\\大挑\\_打包_好望角数据\\好望角数据包_2016-2025\\02_风场_ERA5\\2020\\era5_wind_2020.nc",
+    "bytes": 13367269,
+    "sha256": "d6c7d2fcebedb38dd710884735050d42c223cbab1d380b3447949caba3d79766"
+  },
+  {
+    "year": 2021,
+    "kind": "wave",
+    "path": "C:\\Users\\34184\\大挑\\_打包_好望角数据\\好望角数据包_2016-2025\\01_海浪_CMEMS\\2021\\cmems_wave_2021.nc",
+    "bytes": 27287761,
+    "sha256": "a54b21019d8568eab3701c881cf68fa0e77a844b44fa58df9436e73315b157f2"
+  },
+  {
+    "year": 2021,
+    "kind": "wind",
+    "path": "C:\\Users\\34184\\大挑\\_打包_好望角数据\\好望角数据包_2016-2025\\02_风场_ERA5\\2021\\era5_wind_2021.nc",
+    "bytes": 13332025,
+    "sha256": "094eaf2419415a401e00abc56af755ed2940dbb83181583bbb03c669b1b66c14"
+  },
+  {
+    "year": 2022,
+    "kind": "wave",
+    "path": "C:\\Users\\34184\\大挑\\_打包_好望角数据\\好望角数据包_2016-2025\\01_海浪_CMEMS\\2022\\cmems_wave_2022.nc",
+    "bytes": 27287761,
+    "sha256": "a8ad35efb7522d03e90015498abc382d69f60ae6933ed3d4c0e4c1bfa4d5b0fe"
+  },
+  {
+    "year": 2022,
+    "kind": "wind",
+    "path": "C:\\Users\\34184\\大挑\\_打包_好望角数据\\好望角数据包_2016-2025\\02_风场_ERA5\\2022\\era5_wind_2022.nc",
+    "bytes": 13345054,
+    "sha256": "28ba6e5f4adf6265ca5c646ea09d27878ce4f44e0783b188c16011d3454c9926"
+  },
+  {
+    "year": 2023,
+    "kind": "wave",
+    "path": "C:\\Users\\34184\\大挑\\_打包_好望角数据\\好望角数据包_2016-2025\\01_海浪_CMEMS\\2023\\cmems_wave_2023.nc",
+    "bytes": 27287761,
+    "sha256": "70cc2ae555e538ff32d00450e3637cae217963ad45cf8461faf71253e59dc820"
+  },
+  {
+    "year": 2023,
+    "kind": "wind",
+    "path": "C:\\Users\\34184\\大挑\\_打包_好望角数据\\好望角数据包_2016-2025\\02_风场_ERA5\\2023\\era5_wind_2023.nc",
+    "bytes": 13313727,
+    "sha256": "e871f93e5fcf17f12cd74271816c006be936cbf813dc4d94b78704c12e25626b"
+  },
+  {
+    "year": 2024,
+    "kind": "wave",
+    "path": "C:\\Users\\34184\\大挑\\_打包_好望角数据\\好望角数据包_2016-2025\\01_海浪_CMEMS\\2024\\cmems_wave_2024.nc",
+    "bytes": 27362441,
+    "sha256": "9b9e438266676721a55d8bdf5e064cc86bc443b4584b4dce15917c400b75791a"
+  },
+  {
+    "year": 2024,
+    "kind": "wind",
+    "path": "C:\\Users\\34184\\大挑\\_打包_好望角数据\\好望角数据包_2016-2025\\02_风场_ERA5\\2024\\era5_wind_2024.nc",
+    "bytes": 13368673,
+    "sha256": "079eef1e0895078e7ae1b39b59b0d6037cd4d96c207f3d2e44f25e498de98c49"
+  },
+  {
+    "year": 2025,
+    "kind": "wave",
+    "path": "C:\\Users\\34184\\大挑\\_打包_好望角数据\\好望角数据包_2016-2025\\01_海浪_CMEMS\\2025\\cmems_wave_2025.nc",
+    "bytes": 27287761,
+    "sha256": "ac9a234e50f9ebfc7d8c240cdf9f7b0ae55c8d8464a45bd9a4ea1c1a5ef856e6"
+  },
+  {
+    "year": 2025,
+    "kind": "wind",
+    "path": "C:\\Users\\34184\\大挑\\_打包_好望角数据\\好望角数据包_2016-2025\\02_风场_ERA5\\2025\\era5_wind_2025.nc",
+    "bytes": 13208406,
+    "sha256": "43ee537ec01f89cd9c5f483a9e4fb4805cba98dc090e9e1bb4678b952acc9864"
+  }
+]

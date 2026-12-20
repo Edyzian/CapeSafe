@@ -1,0 +1,21 @@
+[server]
+enableStaticServing = true
+# 关掉首次运行的邮箱提示；无界面启动时也不会卡在 "Email:" 上。
+showEmailPrompt = false
+
+[browser]
+# 关掉使用统计上报，换机器运行时不再提示 "Collecting usage statistics"。
+gatherUsageStats = false
+
+[client]
+# 隐藏右上角 Deploy 按钮与菜单（评审演示时更像成品软件）
+toolbarMode = "minimal"
+showErrorDetails = true
+
+[theme]
+# 深蓝 + 橙（与页面 CSS 一致）
+primaryColor = "#0b3d63"
+backgroundColor = "#f6f9fc"
+secondaryBackgroundColor = "#eef5fb"
+textColor = "#12324a"
+font = "sans serif"

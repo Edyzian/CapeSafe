@@ -1,0 +1,771 @@
+/* ==========================================================================
+   CapeSafe v7.0 · 页面 ③ 航线风险 / ④ 船型对比 专属样式
+   仅使用主题变量（--cs-*）；数据色固定走 ui.palette 标准 0–8，不在此写死。
+   ========================================================================== */
+
+:root {
+  --cs-ship-0: #0b7a93;
+  --cs-ship-1: #e8613c;
+  --cs-ship-2: #2fa48f;
+  --cs-w-0: #d9a13b;
+  --cs-w-1: #6d7fa8;
+  --cs-w-2: #c05c7e;
+}
+
+/* ---------- 本页密度微调（只影响 ③④） ---------- */
+.st-key-page_frame .cs-kpi {
+  padding: 12px 15px 11px;
+}
+.st-key-page_frame .cs-kpi-value {
+  margin-top: 6px;
+  font-size: clamp(1.55rem, 2.1vw, 1.95rem);
+}
+.st-key-page_frame .cs-kpi-hint {
+  margin-top: 5px;
+}
+.st-key-filter_route,
+.st-key-filter_compare {
+  padding: 11px 15px 9px;
+}
+
+/* ---------- 通用：结论句 ---------- */
+.cs-p34-finding {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 13px;
+  border: 1px solid color-mix(in srgb, var(--cs-accent) 26%, var(--cs-line));
+  border-radius: var(--cs-radius-md);
+  background: color-mix(in srgb, var(--cs-accent-soft) 62%, var(--cs-card));
+}
+.cs-p34-finding-icon {
+  font-size: 17px !important;
+  color: var(--cs-accent);
+  flex-shrink: 0;
+}
+.cs-p34-finding p {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--cs-ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.cs-p34-finding-tag {
+  flex-shrink: 0;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--cs-accent) 36%, var(--cs-line));
+  background: var(--cs-card);
+  color: var(--cs-accent);
+  font-family: var(--cs-font-mono);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+/* ---------- ③ 筛选区 ---------- */
+.cs-p34-filter-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  font-size: 9.5px;
+  line-height: 1.55;
+  color: var(--cs-muted);
+  padding-bottom: 9px;
+}
+.cs-p34-filter-hint .ms {
+  font-size: 13px !important;
+  color: var(--cs-accent);
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+.cs-p34-exp-note {
+  font-size: 10.5px;
+  line-height: 1.7;
+  color: var(--cs-muted);
+}
+.cs-p34-exp-preset {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 8px 11px;
+  border: 1px solid var(--cs-line);
+  border-radius: var(--cs-radius-sm);
+  background: var(--cs-card-alt);
+  font-size: 11px;
+  color: var(--cs-ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.cs-p34-exp-preset b {
+  color: var(--cs-accent);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.cs-p34-exp-preset span {
+  color: var(--cs-muted);
+}
+.cs-p34-exp-preset em {
+  font-style: normal;
+  color: var(--cs-muted);
+  font-size: 10px;
+}
+.cs-p34-exp-sub {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--cs-ink-soft);
+}
+.cs-p34-exp-sub .ms {
+  font-size: 15px !important;
+  color: var(--cs-accent);
+}
+.cs-p34-exp-sub b {
+  font-weight: 600;
+  font-size: 11px;
+}
+.cs-p34-exp-sub > span:last-child {
+  color: var(--cs-muted);
+  font-size: 10px;
+}
+.cs-p34-exp-empty {
+  padding: 9px 11px;
+  border: 1px dashed var(--cs-line-strong);
+  border-radius: var(--cs-radius-sm);
+  font-size: 10.5px;
+  line-height: 1.6;
+  color: var(--cs-muted);
+  background: var(--cs-card-alt);
+}
+.cs-p34-box-no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 1px solid var(--cs-line-strong);
+  background: var(--cs-card);
+  font-family: var(--cs-font-num);
+  font-size: 10px;
+  color: var(--cs-ink-soft);
+}
+.cs-p34-box-coord {
+  font-family: var(--cs-font-num);
+  font-size: 11.5px;
+  color: var(--cs-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- ③ 地图卡底部 ---------- */
+.cs-p34-map-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 2px;
+}
+.cs-p34-map-foot .cs-scale {
+  max-width: 520px;
+}
+.cs-p34-map-legend-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 7px 14px;
+}
+.cs-p34-map-legend-row .cs-chip-row {
+  gap: 5px;
+}
+.cs-p34-map-legend-row .cs-chip {
+  font-size: 9px;
+  padding: 3px 8px;
+}
+
+/* ---------- ③ 剖面 / 摘要 ---------- */
+.cs-p34-profile-foot {
+  font-size: 10.5px;
+  line-height: 1.65;
+  color: var(--cs-muted);
+  padding-top: 1px;
+}
+.cs-p34-kv-sub {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: 9.5px;
+  line-height: 1.5;
+  color: var(--cs-muted);
+  font-family: var(--cs-font-sans);
+  font-variant-numeric: tabular-nums;
+}
+.cs-p34-summary-note {
+  margin-top: 1px;
+  line-height: 1.6;
+}
+
+/* 风险等级面积占比 */
+.cs-p34-leveldist {
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--cs-line);
+}
+.cs-p34-ld-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  margin-bottom: 7px;
+}
+.cs-p34-ld-head span {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--cs-ink-soft);
+}
+.cs-p34-ld-head em {
+  font-style: normal;
+  font-size: 9px;
+  color: var(--cs-muted);
+}
+.cs-p34-ld-bar {
+  display: flex;
+  width: 100%;
+  height: 9px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: var(--cs-line);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+.cs-p34-ld-seg {
+  height: 100%;
+  flex-shrink: 0;
+}
+.cs-p34-ld-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  margin-top: 8px;
+}
+.cs-p34-ld-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9.5px;
+  color: var(--cs-muted);
+  white-space: nowrap;
+}
+.cs-p34-ld-item i {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.cs-p34-ld-item b {
+  font-family: var(--cs-font-num);
+  font-weight: 600;
+  color: var(--cs-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- ③ 事故档案 ---------- */
+.cs-p34-acc-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.cs-p34-acc-note {
+  font-size: 10px;
+  line-height: 1.6;
+  color: var(--cs-muted);
+}
+.cs-p34-acc-foot {
+  margin-top: 8px;
+  font-size: 10px;
+  line-height: 1.6;
+}
+.cs-p34-acc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cs-p34-acc-item {
+  padding: 11px 13px;
+  border: 1px solid var(--cs-line);
+  border-radius: var(--cs-radius-md);
+  background: var(--cs-card-alt);
+}
+.cs-p34-acc-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 9px;
+}
+.cs-p34-acc-date {
+  font-family: var(--cs-font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--cs-accent);
+  padding: 2px 6px;
+  border: 1px solid color-mix(in srgb, var(--cs-accent) 30%, var(--cs-line));
+  border-radius: 999px;
+  background: var(--cs-card);
+}
+.cs-p34-acc-ship {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--cs-ink);
+}
+.cs-p34-acc-type {
+  font-size: 10px;
+  color: var(--cs-muted);
+}
+.cs-p34-acc-status {
+  margin-left: auto;
+  font-size: 9.5px;
+  color: var(--cs-ink-soft);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--cs-card);
+  border: 1px solid var(--cs-line);
+  white-space: nowrap;
+}
+.cs-p34-acc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 7px;
+  font-size: 10px;
+  line-height: 1.6;
+  color: var(--cs-muted);
+}
+.cs-p34-acc-meta .ms {
+  font-size: 13px !important;
+  vertical-align: -2px;
+  margin-right: 3px;
+  color: var(--cs-accent);
+}
+.cs-p34-acc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 18px;
+  margin-top: 8px;
+}
+.cs-p34-acc-grid em {
+  display: block;
+  font-style: normal;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cs-muted);
+  margin-bottom: 2px;
+}
+.cs-p34-acc-grid p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--cs-ink-soft);
+}
+.cs-p34-acc-src {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 12px;
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--cs-line);
+  font-size: 10px;
+  color: var(--cs-muted);
+}
+.cs-p34-acc-src > span:first-child {
+  font-weight: 600;
+  color: var(--cs-ink-soft);
+}
+.cs-p34-acc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--cs-accent);
+  font-size: 10px;
+  font-weight: 500;
+  border-bottom: 1px solid color-mix(in srgb, var(--cs-accent) 30%, transparent);
+}
+.cs-p34-acc-link:hover {
+  color: var(--cs-accent-2);
+  border-bottom-color: var(--cs-accent-2);
+}
+.cs-p34-acc-link .ms {
+  font-size: 12px !important;
+}
+.cs-table .tone-good {
+  color: var(--cs-success);
+  font-weight: 600;
+}
+
+/* ---------- ④ 船型画像卡（顶部主题色条） ---------- */
+.st-key-card_ship_container,
+.st-key-card_field_container {
+  border-top: 3px solid var(--cs-ship-0) !important;
+  --ship-color: var(--cs-ship-0);
+}
+.st-key-card_ship_bulk,
+.st-key-card_field_bulk {
+  border-top: 3px solid var(--cs-ship-1) !important;
+  --ship-color: var(--cs-ship-1);
+}
+.st-key-card_ship_tanker,
+.st-key-card_field_tanker {
+  border-top: 3px solid var(--cs-ship-2) !important;
+  --ship-color: var(--cs-ship-2);
+}
+
+.cs-p34-ship {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 152px;
+}
+.cs-p34-ship-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.cs-p34-ship-id {
+  min-width: 0;
+}
+.cs-p34-ship-en {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--cs-font-mono);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--ship-color, var(--cs-accent));
+  white-space: nowrap;
+}
+.cs-p34-ship-en i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ship-color, var(--cs-accent));
+  flex-shrink: 0;
+}
+.cs-p34-ship-id h3 {
+  margin: 4px 0 3px;
+  font-family: var(--cs-font-display);
+  font-size: 1.22rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--cs-ink);
+}
+.cs-p34-ship-id p {
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.55;
+  color: var(--cs-muted);
+  font-variant-numeric: tabular-nums;
+}
+.cs-p34-badge {
+  flex-shrink: 0;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  border: 1px solid var(--cs-line);
+  background: var(--cs-card-alt);
+  color: var(--cs-ink-soft);
+  margin-top: 1px;
+}
+.cs-p34-badge.is-best {
+  border-color: color-mix(in srgb, var(--cs-success) 40%, var(--cs-line));
+  background: color-mix(in srgb, var(--cs-success) 11%, var(--cs-card));
+  color: var(--cs-success);
+}
+.cs-p34-badge.is-worst {
+  border-color: color-mix(in srgb, var(--cs-danger) 38%, var(--cs-line));
+  background: color-mix(in srgb, var(--cs-danger) 9%, var(--cs-card));
+  color: var(--cs-danger);
+}
+.cs-p34-ship-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.cs-p34-ship-metrics > div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.cs-p34-ship-metrics span {
+  font-size: 9.5px;
+  line-height: 1.45;
+  color: var(--cs-muted);
+  white-space: nowrap;
+}
+.cs-p34-ship-metrics b {
+  font-family: var(--cs-font-num);
+  font-size: clamp(1.28rem, 1.75vw, 1.62rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--cs-ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cs-p34-ship-metrics b small {
+  font-family: var(--cs-font-sans);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--cs-muted);
+  margin-left: 2px;
+}
+.cs-p34-ship-metrics em {
+  font-style: normal;
+  font-family: var(--cs-font-num);
+  font-size: 9px;
+  color: var(--cs-muted);
+  white-space: nowrap;
+}
+.cs-p34-ship-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  padding-top: 9px;
+  border-top: 1px dashed var(--cs-line);
+  font-size: 10px;
+  color: var(--cs-ink-soft);
+}
+.cs-p34-ship-foot > span:first-child {
+  font-family: var(--cs-font-num);
+  font-weight: 600;
+  color: var(--ship-color, var(--cs-accent));
+  font-variant-numeric: tabular-nums;
+}
+.cs-p34-ship-weights {
+  font-family: var(--cs-font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.01em;
+  color: var(--cs-muted);
+  white-space: nowrap;
+}
+.cs-p34-ship-weights sub {
+  font-size: 7px;
+}
+
+/* ---------- ④ 共享 0–8 色标条 ---------- */
+.cs-p34-fleet-scale {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+  padding: 10px 16px 11px;
+  border: 1px solid var(--cs-line);
+  border-radius: var(--cs-radius-md);
+  background: var(--cs-card);
+  box-shadow: var(--cs-shadow-card);
+}
+.cs-p34-fleet-scale-main {
+  flex: 1 1 320px;
+  min-width: 240px;
+  max-width: 560px;
+}
+.cs-p34-fleet-scale-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  flex: 1 1 360px;
+  min-width: 260px;
+}
+.cs-p34-fleet-scale-note {
+  font-size: 9.5px;
+  line-height: 1.55;
+  color: var(--cs-muted);
+  text-align: right;
+}
+
+/* ---------- ④ 提示 / 权重条 ---------- */
+.cs-p34-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 11px 14px;
+  border: 1px dashed var(--cs-line-strong);
+  border-radius: var(--cs-radius-md);
+  background: var(--cs-card-alt);
+}
+.cs-p34-hint .ms {
+  font-size: 17px !important;
+  color: var(--cs-accent);
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+.cs-p34-hint p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--cs-ink-soft);
+}
+.cs-p34-weights {
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--cs-line);
+}
+.cs-p34-weights-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 7px;
+  font-size: 10.5px;
+  color: var(--cs-ink-soft);
+}
+.cs-p34-weights-head > span {
+  font-weight: 600;
+}
+.cs-p34-weights-head sub {
+  font-size: 8px;
+  color: var(--cs-muted);
+}
+.cs-p34-wlegend {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 11px;
+  font-size: 9.5px;
+  color: var(--cs-muted);
+}
+.cs-p34-wlegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.cs-p34-wlegend i {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+}
+.cs-p34-wrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 3px 0;
+}
+.cs-p34-wname {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: 78px;
+  flex-shrink: 0;
+  font-size: 10.5px;
+  color: var(--cs-ink-soft);
+  white-space: nowrap;
+}
+.cs-p34-wname i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.cs-p34-wbar {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  height: 20px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: var(--cs-card-alt);
+}
+.cs-p34-wseg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-family: var(--cs-font-num);
+  font-size: 9px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 0.01em;
+  overflow: hidden;
+  min-width: 26px;
+}
+.cs-p34-wseg.is-light {
+  color: #142b34;
+}
+
+/* ---------- ④ 沿程对比 ---------- */
+.cs-p34-route-note {
+  margin-top: 8px;
+  font-size: 10px;
+  line-height: 1.65;
+  color: var(--cs-muted);
+}
+.cs-p34-route-finding {
+  margin-top: 9px;
+  padding: 9px 11px;
+  border: 1px solid var(--cs-line);
+  border-radius: var(--cs-radius-sm);
+  background: var(--cs-card-alt);
+  font-size: 10.5px;
+  line-height: 1.65;
+  color: var(--cs-ink-soft);
+}
+.cs-p34-route-finding b {
+  color: var(--cs-ink);
+  font-weight: 600;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 1180px) {
+  .cs-p34-ship-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cs-p34-ship-metrics > div:last-child {
+    grid-column: 1 / -1;
+  }
+  .cs-p34-fleet-scale-side {
+    align-items: flex-start;
+  }
+  .cs-p34-fleet-scale-note {
+    text-align: left;
+  }
+}
+@media (max-width: 900px) {
+  .cs-p34-acc-grid {
+    grid-template-columns: 1fr;
+  }
+  .cs-p34-finding {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+  .cs-p34-finding-tag {
+    margin-left: 27px;
+  }
+  .cs-p34-ship-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .cs-p34-ship-metrics > div:last-child {
+    grid-column: auto;
+  }
+  .cs-p34-wname {
+    width: 68px;
+  }
+}

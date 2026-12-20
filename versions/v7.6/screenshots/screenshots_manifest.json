@@ -1,0 +1,127 @@
+{
+  "theme": "abyss",
+  "generated_at": "2026-12-15",
+  "errors": [],
+  "screens": [
+    {
+      "file": "01_总览.png",
+      "page": "home",
+      "url": "http://127.0.0.1:8524/?page=home&theme=abyss",
+      "width": 1600,
+      "height": 1641,
+      "measure": {
+        "mainScrollH": 1633,
+        "mainRectH": 1633.21875,
+        "docH": 1633,
+        "bodyH": 0,
+        "title": "CapeSafe · 好望角海域航行风险预警"
+      },
+      "title": "CapeSafe · 好望角海域航行风险预警"
+    },
+    {
+      "file": "02_海况监测.png",
+      "page": "map",
+      "url": "http://127.0.0.1:8524/?page=map&theme=abyss",
+      "width": 1600,
+      "height": 1895,
+      "measure": {
+        "mainScrollH": 1887,
+        "mainRectH": 1886.71875,
+        "docH": 1887,
+        "bodyH": 0,
+        "title": "CapeSafe · 好望角海域航行风险预警"
+      },
+      "title": "CapeSafe · 好望角海域航行风险预警"
+    },
+    {
+      "file": "03_极端海况识别.png",
+      "page": "extreme",
+      "url": "http://127.0.0.1:8524/?page=extreme&theme=abyss",
+      "width": 1600,
+      "height": 2002,
+      "measure": {
+        "mainScrollH": 1994,
+        "mainRectH": 1993.53125,
+        "docH": 1994,
+        "bodyH": 0,
+        "title": "CapeSafe · 好望角海域航行风险预警"
+      },
+      "title": "CapeSafe · 好望角海域航行风险预警"
+    },
+    {
+      "file": "04_航线风险.png",
+      "page": "route",
+      "url": "http://127.0.0.1:8524/?page=route&theme=abyss",
+      "width": 1600,
+      "height": 3270,
+      "measure": {
+        "mainScrollH": 3262,
+        "mainRectH": 3261.59375,
+        "docH": 3262,
+        "bodyH": 0,
+        "title": "CapeSafe · 好望角海域航行风险预警"
+      },
+      "title": "CapeSafe · 好望角海域航行风险预警"
+    },
+    {
+      "file": "05_船型对比.png",
+      "page": "compare",
+      "url": "http://127.0.0.1:8524/?page=compare&theme=abyss",
+      "width": 1600,
+      "height": 2393,
+      "measure": {
+        "mainScrollH": 2385,
+        "mainRectH": 2385.421875,
+        "docH": 2385,
+        "bodyH": 0,
+        "title": "CapeSafe · 好望角海域航行风险预警"
+      },
+      "title": "CapeSafe · 好望角海域航行风险预警"
+    },
+    {
+      "file": "06_航向航速优化.png",
+      "page": "optimize",
+      "url": "http://127.0.0.1:8524/?page=optimize&theme=abyss",
+      "width": 1600,
+      "height": 3424,
+      "measure": {
+        "mainScrollH": 3416,
+        "mainRectH": 3416.40625,
+        "docH": 3416,
+        "bodyH": 0,
+        "title": "CapeSafe · 好望角海域航行风险预警"
+      },
+      "title": "CapeSafe · 好望角海域航行风险预警"
+    },
+    {
+      "file": "02b_海况监测_波向.png",
+      "page": "map (2024-07, mwd)",
+      "url": "http://127.0.0.1:8524/?page=map&theme=abyss -> 变量=波向, 年份=2024",
+      "width": 1600,
+      "height": 1936,
+      "measure": {
+        "mainScrollH": 1928,
+        "mainRectH": 1928.234375,
+        "docH": 1928,
+        "bodyH": 0,
+        "title": "CapeSafe · 好望角海域航行风险预警"
+      },
+      "title": "CapeSafe · 好望角海域航行风险预警"
+    },
+    {
+      "file": "07_极端事件新闻.png",
+      "page": "news",
+      "url": "http://127.0.0.1:8524/?page=extreme&theme=abyss -> 打开事件新闻页",
+      "width": 1600,
+      "height": 1499,
+      "measure": {
+        "mainScrollH": 1491,
+        "mainRectH": 1490.84375,
+        "docH": 1491,
+        "bodyH": 0,
+        "title": "CapeSafe · 好望角海域航行风险预警"
+      },
+      "title": "CapeSafe · 好望角海域航行风险预警"
+    }
+  ]
+}

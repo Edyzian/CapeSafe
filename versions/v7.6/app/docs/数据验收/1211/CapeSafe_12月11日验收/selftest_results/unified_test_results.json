@@ -1,0 +1,318 @@
+{
+  "checks": [
+    "real monthly maximum matches direct parquet aggregation; direction maximum rejected",
+    "invalid types/options return None; caller mutation cannot alter cached fields",
+    "metadata-free standard cache uses explicit shared contract",
+    "359/1 spatial area circular mean is north",
+    "opposite temporal directions return NaN",
+    "missing file then newly created file is read without restart",
+    "replaced file invalidates cache",
+    "incomplete time/spatial rows rejected",
+    "corrupt file returns None and excluded from available_years"
+  ],
+  "real_cases": [
+    {
+      "year": 2016,
+      "month": 2,
+      "var": "mwd",
+      "first_function_call_seconds": 0.256388
+    },
+    {
+      "year": 2016,
+      "month": 2,
+      "var": "mwp",
+      "first_function_call_seconds": 0.025069
+    },
+    {
+      "year": 2016,
+      "month": 2,
+      "var": "swh",
+      "first_function_call_seconds": 0.024086
+    },
+    {
+      "year": 2016,
+      "month": 2,
+      "var": "u10",
+      "first_function_call_seconds": 0.026637
+    },
+    {
+      "year": 2016,
+      "month": 2,
+      "var": "v10",
+      "first_function_call_seconds": 0.026709
+    },
+    {
+      "year": 2017,
+      "month": 2,
+      "var": "mwd",
+      "first_function_call_seconds": 0.031412
+    },
+    {
+      "year": 2017,
+      "month": 2,
+      "var": "mwp",
+      "first_function_call_seconds": 0.025259
+    },
+    {
+      "year": 2017,
+      "month": 2,
+      "var": "swh",
+      "first_function_call_seconds": 0.023905
+    },
+    {
+      "year": 2017,
+      "month": 2,
+      "var": "u10",
+      "first_function_call_seconds": 0.026174
+    },
+    {
+      "year": 2017,
+      "month": 2,
+      "var": "v10",
+      "first_function_call_seconds": 0.025365
+    },
+    {
+      "year": 2018,
+      "month": 2,
+      "var": "mwd",
+      "first_function_call_seconds": 0.029488
+    },
+    {
+      "year": 2018,
+      "month": 2,
+      "var": "mwp",
+      "first_function_call_seconds": 0.024299
+    },
+    {
+      "year": 2018,
+      "month": 2,
+      "var": "swh",
+      "first_function_call_seconds": 0.024344
+    },
+    {
+      "year": 2018,
+      "month": 2,
+      "var": "u10",
+      "first_function_call_seconds": 0.025445
+    },
+    {
+      "year": 2018,
+      "month": 2,
+      "var": "v10",
+      "first_function_call_seconds": 0.024206
+    },
+    {
+      "year": 2019,
+      "month": 2,
+      "var": "mwd",
+      "first_function_call_seconds": 0.028729
+    },
+    {
+      "year": 2019,
+      "month": 2,
+      "var": "mwp",
+      "first_function_call_seconds": 0.024638
+    },
+    {
+      "year": 2019,
+      "month": 2,
+      "var": "swh",
+      "first_function_call_seconds": 0.022985
+    },
+    {
+      "year": 2019,
+      "month": 2,
+      "var": "u10",
+      "first_function_call_seconds": 0.024526
+    },
+    {
+      "year": 2019,
+      "month": 2,
+      "var": "v10",
+      "first_function_call_seconds": 0.023857
+    },
+    {
+      "year": 2020,
+      "month": 2,
+      "var": "mwd",
+      "first_function_call_seconds": 0.029539
+    },
+    {
+      "year": 2020,
+      "month": 2,
+      "var": "mwp",
+      "first_function_call_seconds": 0.025951
+    },
+    {
+      "year": 2020,
+      "month": 2,
+      "var": "swh",
+      "first_function_call_seconds": 0.025211
+    },
+    {
+      "year": 2020,
+      "month": 2,
+      "var": "u10",
+      "first_function_call_seconds": 0.026927
+    },
+    {
+      "year": 2020,
+      "month": 2,
+      "var": "v10",
+      "first_function_call_seconds": 0.038016
+    },
+    {
+      "year": 2021,
+      "month": 2,
+      "var": "mwd",
+      "first_function_call_seconds": 0.032302
+    },
+    {
+      "year": 2021,
+      "month": 2,
+      "var": "mwp",
+      "first_function_call_seconds": 0.028364
+    },
+    {
+      "year": 2021,
+      "month": 2,
+      "var": "swh",
+      "first_function_call_seconds": 0.032208
+    },
+    {
+      "year": 2021,
+      "month": 2,
+      "var": "u10",
+      "first_function_call_seconds": 0.038225
+    },
+    {
+      "year": 2021,
+      "month": 2,
+      "var": "v10",
+      "first_function_call_seconds": 0.033346
+    },
+    {
+      "year": 2022,
+      "month": 2,
+      "var": "mwd",
+      "first_function_call_seconds": 0.033412
+    },
+    {
+      "year": 2022,
+      "month": 2,
+      "var": "mwp",
+      "first_function_call_seconds": 0.03252
+    },
+    {
+      "year": 2022,
+      "month": 2,
+      "var": "swh",
+      "first_function_call_seconds": 0.034227
+    },
+    {
+      "year": 2022,
+      "month": 2,
+      "var": "u10",
+      "first_function_call_seconds": 0.032137
+    },
+    {
+      "year": 2022,
+      "month": 2,
+      "var": "v10",
+      "first_function_call_seconds": 0.030733
+    },
+    {
+      "year": 2023,
+      "month": 2,
+      "var": "mwd",
+      "first_function_call_seconds": 0.043058
+    },
+    {
+      "year": 2023,
+      "month": 2,
+      "var": "mwp",
+      "first_function_call_seconds": 0.035876
+    },
+    {
+      "year": 2023,
+      "month": 2,
+      "var": "swh",
+      "first_function_call_seconds": 0.027689
+    },
+    {
+      "year": 2023,
+      "month": 2,
+      "var": "u10",
+      "first_function_call_seconds": 0.035081
+    },
+    {
+      "year": 2023,
+      "month": 2,
+      "var": "v10",
+      "first_function_call_seconds": 0.033974
+    },
+    {
+      "year": 2024,
+      "month": 2,
+      "var": "mwd",
+      "first_function_call_seconds": 0.034876
+    },
+    {
+      "year": 2024,
+      "month": 2,
+      "var": "mwp",
+      "first_function_call_seconds": 0.036204
+    },
+    {
+      "year": 2024,
+      "month": 2,
+      "var": "swh",
+      "first_function_call_seconds": 0.03821
+    },
+    {
+      "year": 2024,
+      "month": 2,
+      "var": "u10",
+      "first_function_call_seconds": 0.034289
+    },
+    {
+      "year": 2024,
+      "month": 2,
+      "var": "v10",
+      "first_function_call_seconds": 0.032585
+    },
+    {
+      "year": 2025,
+      "month": 2,
+      "var": "mwd",
+      "first_function_call_seconds": 0.037749
+    },
+    {
+      "year": 2025,
+      "month": 2,
+      "var": "mwp",
+      "first_function_call_seconds": 0.037707
+    },
+    {
+      "year": 2025,
+      "month": 2,
+      "var": "swh",
+      "first_function_call_seconds": 0.028969
+    },
+    {
+      "year": 2025,
+      "month": 2,
+      "var": "u10",
+      "first_function_call_seconds": 0.029295
+    },
+    {
+      "year": 2025,
+      "month": 2,
+      "var": "v10",
+      "first_function_call_seconds": 0.029132
+    }
+  ],
+  "max_real_first_function_call_seconds": 0.256388,
+  "scope": "local machine, lru cleared before each case; OS filesystem cache not flushed; synthetic fixtures temporary",
+  "status": "passed"
+}

@@ -1,0 +1,24 @@
+CapeSafe 统一版 唯一推荐交付入口
+
+1 解压后把core/、cache/、data_contract.json放到队长项目根目录，保持相对位置。
+2 安装依赖 pip install -r requirements.txt。
+3 from core.data import load_field；field=load_field(2025,1,'swh')。
+4 鱼版可用年份、月最大与区域统计API已整合，原三参数调用不变。
+5 详细参数与周期、缺测、风浪有效域等口径见数据接口约定.txt。
+6 cache内为完整十年原时序；源NetCDF与原始20个nc未重复打包。
+
+修复：区域圆平均、方向退化、不完整月份、新文件和替换文件的缓存失效、非法输入与损坏文件处理。
+构建脚本逐年分月写入，临时文件验证后替换；不采用“只要存在就跳过”的逻辑。
+可运行 python scripts/build_parquet_cache.py --source 清洁nc路径 --cache 输出cache目录 --report 验证报告目录。
+清洁nc旁需有前次交付qc_details.json供源SHA256核对；没有来源校验证据时不自动重建。
+缺失年份会记录并继续，存在失败时退出码为2，不宣称全部成功。
+
+已通过：两种缓存格式十年五变量二月一致性、月最大、圆平均及方向抵消、缺时/缺格点、文件新增与替换、损坏文件和非法输入。
+验收记录在unified_test_results.json、builder_test_results.json及验收记录/。
+便携缓存自测 python run_selftest_portable.py。若鱼版旧缓存不在本机，自测跳过双方对照部分，其他真实与边界测试仍执行。
+源NetCDF月场数值对照：python run_selftest_portable.py --source "清洁nc完整路径"。不需要修改脚本。缺少源文件时默认只做缓存自测，不能把它称为源数据对照通过。
+本地首次函数调用测试未清空操作系统文件缓存，不对其他电脑作速度保证。
+
+旧包保留为历史记录。交给队友时只以本统一版为准，不把旧core覆盖回来。账号配置、下载任务和旧风险演示均不包含。
+
+便携修订：自测默认使用项目内.selftest_tmp，报告写入selftest_results，可用--temp-dir和--report-dir更换到明确可写目录，不改变权限。源NetCDF对照使用内存读取以兼容中文路径，会额外占用约源文件大小的内存；缓存接口运行不受影响。

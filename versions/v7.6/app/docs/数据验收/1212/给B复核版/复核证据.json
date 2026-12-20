@@ -1,0 +1,610 @@
+{
+  "checked_at_china": "2026-12-12T12:21:38.485643+08:00",
+  "cache_directory": "C:\\Users\\34184\\大挑\\CapeSafe\\cache",
+  "files": 10,
+  "rows": 45457932,
+  "time_samples": 14612,
+  "coverage_counts": {
+    "swh": {
+      "always_valid_cells": 2337,
+      "never_valid_cells": 774,
+      "intermittent_cells": 0
+    },
+    "mwp": {
+      "always_valid_cells": 2337,
+      "never_valid_cells": 774,
+      "intermittent_cells": 0
+    },
+    "mwd": {
+      "always_valid_cells": 2337,
+      "never_valid_cells": 774,
+      "intermittent_cells": 0
+    },
+    "u10": {
+      "always_valid_cells": 3111,
+      "never_valid_cells": 0,
+      "intermittent_cells": 0
+    },
+    "v10": {
+      "always_valid_cells": 3111,
+      "never_valid_cells": 0,
+      "intermittent_cells": 0
+    }
+  },
+  "range_table": [
+    {
+      "field": "swh",
+      "meaning": "有义波高",
+      "storage": "parquet_column",
+      "unit": "m",
+      "observed_min": 0.23000000417232513,
+      "observed_max": 13.600000381469727,
+      "total_gridpoint_time_rows": 45457932,
+      "missing_count": 11309688,
+      "missing_fraction": 0.24879459980713597,
+      "missing_percent": 24.879459980713598,
+      "threshold_guidance": "沿完整time轴逐格点计算波高P95/P99"
+    },
+    {
+      "field": "mwp",
+      "meaning": "平均波周期 Tm02",
+      "storage": "parquet_column",
+      "unit": "s (Tm02)",
+      "observed_min": 2.430000066757202,
+      "observed_max": 13.90999984741211,
+      "total_gridpoint_time_rows": 45457932,
+      "missing_count": 11309688,
+      "missing_fraction": 0.24879459980713597,
+      "missing_percent": 24.879459980713598,
+      "threshold_guidance": "可定义周期分位数，但不自动作为风险阈值；不是Tp"
+    },
+    {
+      "field": "mwd",
+      "meaning": "平均波浪来向",
+      "storage": "parquet_column",
+      "unit": "degree (from)",
+      "observed_min": 0.0,
+      "observed_max": 359.989990234375,
+      "total_gridpoint_time_rows": 45457932,
+      "missing_count": 11309688,
+      "missing_fraction": 0.24879459980713597,
+      "missing_percent": 24.879459980713598,
+      "threshold_guidance": "禁止直接以0至360数值的线性P95/P99定义方向风险；采用圆统计或事先定义参考方向的角差"
+    },
+    {
+      "field": "u10",
+      "meaning": "十米东向风分量",
+      "storage": "parquet_column",
+      "unit": "m s-1",
+      "observed_min": -22.711721420288086,
+      "observed_max": 25.374408721923828,
+      "total_gridpoint_time_rows": 45457932,
+      "missing_count": 0,
+      "missing_fraction": 0.0,
+      "missing_percent": 0.0,
+      "threshold_guidance": "分位数仅描述有符号分量；强风阈值使用逐时次风速"
+    },
+    {
+      "field": "v10",
+      "meaning": "十米北向风分量",
+      "storage": "parquet_column",
+      "unit": "m s-1",
+      "observed_min": -21.382450103759766,
+      "observed_max": 26.7568359375,
+      "total_gridpoint_time_rows": 45457932,
+      "missing_count": 0,
+      "missing_fraction": 0.0,
+      "missing_percent": 0.0,
+      "threshold_guidance": "分位数仅描述有符号分量；强风阈值使用逐时次风速"
+    },
+    {
+      "field": "wind_speed",
+      "meaning": "逐时次十米风速（派生）",
+      "storage": "derived_not_in_parquet",
+      "unit": "m s-1",
+      "observed_min": 0.0013411772652598968,
+      "observed_max": 29.166966260029344,
+      "total_gridpoint_time_rows": 45457932,
+      "missing_count": 0,
+      "missing_fraction": 0.0,
+      "missing_percent": 0.0,
+      "threshold_guidance": "sqrt(u10^2+v10^2)，先逐时次算再逐格点估计分位数"
+    }
+  ],
+  "annual_statistics": [
+    {
+      "year": 2016,
+      "statistics": {
+        "swh": {
+          "finite": 3421368,
+          "nan": 1133136,
+          "inf": 0,
+          "min": 0.2800000011920929,
+          "max": 10.699999809265137
+        },
+        "mwp": {
+          "finite": 3421368,
+          "nan": 1133136,
+          "inf": 0,
+          "min": 2.630000114440918,
+          "max": 13.0600004196167
+        },
+        "mwd": {
+          "finite": 3421368,
+          "nan": 1133136,
+          "inf": 0,
+          "min": 0.0,
+          "max": 359.989990234375
+        },
+        "u10": {
+          "finite": 4554504,
+          "nan": 0,
+          "inf": 0,
+          "min": -20.85526466369629,
+          "max": 23.985336303710938
+        },
+        "v10": {
+          "finite": 4554504,
+          "nan": 0,
+          "inf": 0,
+          "min": -21.382450103759766,
+          "max": 22.59969711303711
+        },
+        "wind_speed": {
+          "finite": 4554504,
+          "nan": 0,
+          "inf": 0,
+          "min": 0.005241949829091573,
+          "max": 25.924624438714226
+        }
+      }
+    },
+    {
+      "year": 2017,
+      "statistics": {
+        "swh": {
+          "finite": 3412020,
+          "nan": 1130040,
+          "inf": 0,
+          "min": 0.33000001311302185,
+          "max": 12.479999542236328
+        },
+        "mwp": {
+          "finite": 3412020,
+          "nan": 1130040,
+          "inf": 0,
+          "min": 2.9100000858306885,
+          "max": 13.15999984741211
+        },
+        "mwd": {
+          "finite": 3412020,
+          "nan": 1130040,
+          "inf": 0,
+          "min": 0.0,
+          "max": 359.989990234375
+        },
+        "u10": {
+          "finite": 4542060,
+          "nan": 0,
+          "inf": 0,
+          "min": -16.652969360351562,
+          "max": 24.032150268554688
+        },
+        "v10": {
+          "finite": 4542060,
+          "nan": 0,
+          "inf": 0,
+          "min": -19.85565185546875,
+          "max": 24.112686157226562
+        },
+        "wind_speed": {
+          "finite": 4542060,
+          "nan": 0,
+          "inf": 0,
+          "min": 0.0013411772652598968,
+          "max": 26.074179613752854
+        }
+      }
+    },
+    {
+      "year": 2018,
+      "statistics": {
+        "swh": {
+          "finite": 3412020,
+          "nan": 1130040,
+          "inf": 0,
+          "min": 0.3799999952316284,
+          "max": 11.130000114440918
+        },
+        "mwp": {
+          "finite": 3412020,
+          "nan": 1130040,
+          "inf": 0,
+          "min": 3.0799999237060547,
+          "max": 13.800000190734863
+        },
+        "mwd": {
+          "finite": 3412020,
+          "nan": 1130040,
+          "inf": 0,
+          "min": 0.0,
+          "max": 359.989990234375
+        },
+        "u10": {
+          "finite": 4542060,
+          "nan": 0,
+          "inf": 0,
+          "min": -19.151763916015625,
+          "max": 25.22562599182129
+        },
+        "v10": {
+          "finite": 4542060,
+          "nan": 0,
+          "inf": 0,
+          "min": -19.18364906311035,
+          "max": 24.91069221496582
+        },
+        "wind_speed": {
+          "finite": 4542060,
+          "nan": 0,
+          "inf": 0,
+          "min": 0.0013912471189516887,
+          "max": 29.14789868888103
+        }
+      }
+    },
+    {
+      "year": 2019,
+      "statistics": {
+        "swh": {
+          "finite": 3412020,
+          "nan": 1130040,
+          "inf": 0,
+          "min": 0.33000001311302185,
+          "max": 10.789999961853027
+        },
+        "mwp": {
+          "finite": 3412020,
+          "nan": 1130040,
+          "inf": 0,
+          "min": 2.430000066757202,
+          "max": 13.239999771118164
+        },
+        "mwd": {
+          "finite": 3412020,
+          "nan": 1130040,
+          "inf": 0,
+          "min": 0.0,
+          "max": 359.989990234375
+        },
+        "u10": {
+          "finite": 4542060,
+          "nan": 0,
+          "inf": 0,
+          "min": -16.800052642822266,
+          "max": 25.374408721923828
+        },
+        "v10": {
+          "finite": 4542060,
+          "nan": 0,
+          "inf": 0,
+          "min": -19.519947052001953,
+          "max": 22.61587142944336
+        },
+        "wind_speed": {
+          "finite": 4542060,
+          "nan": 0,
+          "inf": 0,
+          "min": 0.0019366456180012683,
+          "max": 29.166966260029344
+        }
+      }
+    },
+    {
+      "year": 2020,
+      "statistics": {
+        "swh": {
+          "finite": 3421368,
+          "nan": 1133136,
+          "inf": 0,
+          "min": 0.25,
+          "max": 12.680000305175781
+        },
+        "mwp": {
+          "finite": 3421368,
+          "nan": 1133136,
+          "inf": 0,
+          "min": 2.6500000953674316,
+          "max": 13.039999961853027
+        },
+        "mwd": {
+          "finite": 3421368,
+          "nan": 1133136,
+          "inf": 0,
+          "min": 0.0,
+          "max": 359.989990234375
+        },
+        "u10": {
+          "finite": 4554504,
+          "nan": 0,
+          "inf": 0,
+          "min": -21.512487411499023,
+          "max": 24.525432586669922
+        },
+        "v10": {
+          "finite": 4554504,
+          "nan": 0,
+          "inf": 0,
+          "min": -19.788150787353516,
+          "max": 26.7568359375
+        },
+        "wind_speed": {
+          "finite": 4554504,
+          "nan": 0,
+          "inf": 0,
+          "min": 0.0019310498615059857,
+          "max": 26.926500730743758
+        }
+      }
+    },
+    {
+      "year": 2021,
+      "statistics": {
+        "swh": {
+          "finite": 3412020,
+          "nan": 1130040,
+          "inf": 0,
+          "min": 0.2800000011920929,
+          "max": 11.760000228881836
+        },
+        "mwp": {
+          "finite": 3412020,
+          "nan": 1130040,
+          "inf": 0,
+          "min": 2.5,
+          "max": 12.670000076293945
+        },
+        "mwd": {
+          "finite": 3412020,
+          "nan": 1130040,
+          "inf": 0,
+          "min": 0.0,
+          "max": 359.989990234375
+        },
+        "u10": {
+          "finite": 4542060,
+          "nan": 0,
+          "inf": 0,
+          "min": -19.753787994384766,
+          "max": 24.103271484375
+        },
+        "v10": {
+          "finite": 4542060,
+          "nan": 0,
+          "inf": 0,
+          "min": -19.05242919921875,
+          "max": 23.98785400390625
+        },
+        "wind_speed": {
+          "finite": 4542060,
+          "nan": 0,
+          "inf": 0,
+          "min": 0.0013813705711822558,
+          "max": 25.254417097057587
+        }
+      }
+    },
+    {
+      "year": 2022,
+      "statistics": {
+        "swh": {
+          "finite": 3412020,
+          "nan": 1130040,
+          "inf": 0,
+          "min": 0.2800000011920929,
+          "max": 11.029999732971191
+        },
+        "mwp": {
+          "finite": 3412020,
+          "nan": 1130040,
+          "inf": 0,
+          "min": 2.490000009536743,
+          "max": 13.220000267028809
+        },
+        "mwd": {
+          "finite": 3412020,
+          "nan": 1130040,
+          "inf": 0,
+          "min": 0.0,
+          "max": 359.989990234375
+        },
+        "u10": {
+          "finite": 4542060,
+          "nan": 0,
+          "inf": 0,
+          "min": -20.26420021057129,
+          "max": 21.450359344482422
+        },
+        "v10": {
+          "finite": 4542060,
+          "nan": 0,
+          "inf": 0,
+          "min": -18.35323143005371,
+          "max": 20.877822875976562
+        },
+        "wind_speed": {
+          "finite": 4542060,
+          "nan": 0,
+          "inf": 0,
+          "min": 0.002101704222809023,
+          "max": 23.312383756303145
+        }
+      }
+    },
+    {
+      "year": 2023,
+      "statistics": {
+        "swh": {
+          "finite": 3412020,
+          "nan": 1130040,
+          "inf": 0,
+          "min": 0.30000001192092896,
+          "max": 13.600000381469727
+        },
+        "mwp": {
+          "finite": 3412020,
+          "nan": 1130040,
+          "inf": 0,
+          "min": 2.4600000381469727,
+          "max": 13.630000114440918
+        },
+        "mwd": {
+          "finite": 3412020,
+          "nan": 1130040,
+          "inf": 0,
+          "min": 0.0,
+          "max": 359.989990234375
+        },
+        "u10": {
+          "finite": 4542060,
+          "nan": 0,
+          "inf": 0,
+          "min": -20.094030380249023,
+          "max": 22.642656326293945
+        },
+        "v10": {
+          "finite": 4542060,
+          "nan": 0,
+          "inf": 0,
+          "min": -18.069313049316406,
+          "max": 23.501262664794922
+        },
+        "wind_speed": {
+          "finite": 4542060,
+          "nan": 0,
+          "inf": 0,
+          "min": 0.0016794892138910708,
+          "max": 24.351735119279
+        }
+      }
+    },
+    {
+      "year": 2024,
+      "statistics": {
+        "swh": {
+          "finite": 3421368,
+          "nan": 1133136,
+          "inf": 0,
+          "min": 0.27000001072883606,
+          "max": 11.520000457763672
+        },
+        "mwp": {
+          "finite": 3421368,
+          "nan": 1133136,
+          "inf": 0,
+          "min": 2.690000057220459,
+          "max": 13.90999984741211
+        },
+        "mwd": {
+          "finite": 3421368,
+          "nan": 1133136,
+          "inf": 0,
+          "min": 0.0,
+          "max": 359.989990234375
+        },
+        "u10": {
+          "finite": 4554504,
+          "nan": 0,
+          "inf": 0,
+          "min": -22.711721420288086,
+          "max": 24.225833892822266
+        },
+        "v10": {
+          "finite": 4554504,
+          "nan": 0,
+          "inf": 0,
+          "min": -19.54836082458496,
+          "max": 20.46946144104004
+        },
+        "wind_speed": {
+          "finite": 4554504,
+          "nan": 0,
+          "inf": 0,
+          "min": 0.0034236448723534243,
+          "max": 25.238726378159615
+        }
+      }
+    },
+    {
+      "year": 2025,
+      "statistics": {
+        "swh": {
+          "finite": 3412020,
+          "nan": 1130040,
+          "inf": 0,
+          "min": 0.23000000417232513,
+          "max": 9.899999618530273
+        },
+        "mwp": {
+          "finite": 3412020,
+          "nan": 1130040,
+          "inf": 0,
+          "min": 2.569999933242798,
+          "max": 12.520000457763672
+        },
+        "mwd": {
+          "finite": 3412020,
+          "nan": 1130040,
+          "inf": 0,
+          "min": 0.0,
+          "max": 359.989990234375
+        },
+        "u10": {
+          "finite": 4542060,
+          "nan": 0,
+          "inf": 0,
+          "min": -19.575485229492188,
+          "max": 23.034318923950195
+        },
+        "v10": {
+          "finite": 4542060,
+          "nan": 0,
+          "inf": 0,
+          "min": -17.569744110107422,
+          "max": 20.890727996826172
+        },
+        "wind_speed": {
+          "finite": 4542060,
+          "nan": 0,
+          "inf": 0,
+          "min": 0.0023516529324349084,
+          "max": 23.65094144468248
+        }
+      }
+    }
+  ],
+  "old_numeric_values_match_within_display_rounding": true,
+  "limitations": [
+    "No independent geographical land-sea mask checked",
+    "No B algorithm or risk calibration validation",
+    "Observed extrema are not physical cutoffs or engineering safety thresholds"
+  ],
+  "input_documents": [
+    {
+      "name": "CapeSafe_数据核对记录_单位缺测经纬度_20261212.csv",
+      "sha256": "e62aa028a346759c2ee4c754694abfc72b6c4bbcc37289d6897af442bd0cbc51"
+    },
+    {
+      "name": "CapeSafe_数据核对记录_单位缺测经纬度_20261212.md",
+      "sha256": "9d7014bebd2fd09b1cb54dd4e52a2c87721f3ca05a663667f79246977d920af7"
+    },
+    {
+      "name": "CapeSafe_给B的字段清单_变量取值范围_20261212.csv",
+      "sha256": "240d563658f1913c9087e49bf29afcc739d87cf866885974faeb3e6e718f3f3d"
+    },
+    {
+      "name": "CapeSafe_给B的字段清单_数据字段说明_20261212.md",
+      "sha256": "de68de67888bb3e8554397f4a8b4cbb4f9372072df6b222927ce99f0ffff214f"
+    }
+  ]
+}

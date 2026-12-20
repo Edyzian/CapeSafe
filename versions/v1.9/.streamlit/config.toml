@@ -1,0 +1,7 @@
+[server]
+# 关掉首次运行的邮箱提示；无界面启动时也不会卡在 "Email:" 上。
+showEmailPrompt = false
+
+[browser]
+# 关掉使用统计上报，换机器运行时不再提示 "Collecting usage statistics"。
+gatherUsageStats = false

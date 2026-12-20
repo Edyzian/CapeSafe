@@ -1,0 +1,14 @@
+{
+  "checked_at_china": "2026-12-11T00:31:52.539433+08:00",
+  "package": "C:\\Users\\34184\\Desktop\\大挑喵\\验收\\20261211\\CapeSafe",
+  "source": "C:\\Users\\34184\\Desktop\\大挑喵\\交付文件\\十年风浪清洁数据_2016-2025\\capesafe_clean_2016_2025.nc",
+  "cases": 600,
+  "months": 120,
+  "years": 10,
+  "max_first_function_call_seconds": 0.045076499998685904,
+  "median_first_function_call_seconds": 0.028589500005182344,
+  "max_numeric_difference": 0.0,
+  "passed": true,
+  "timing_scope": "lru cleared per call; imports/source-reference computation excluded; OS filesystem cache not flushed; one local machine",
+  "ui_integration": "not tested; no app.py or page_map.py found in the inspected project locations"
+}

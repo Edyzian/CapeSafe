@@ -1,0 +1,68 @@
+{
+  "version": "正式V1.0冻结版",
+  "date": "2026-12-12",
+  "status": "frozen",
+  "files": {
+    "risk.py": "bf8c920858b21387cf80e55850f56d5beba5a7a234b7625dc929f961a948b22d",
+    "ships.py": "98a882dcd9cc46282af7d3969cc234e9573523237ad012bc7a86bf03d589bef0",
+    "route.py": "f95b14396bd3e04f83c7015b3d249a2f2306a5ecad48e39f08e702e69010ae67",
+    "selftest.py": "e07a6de8c5ad86e3e94379407427b9ab5c714538de6f37ad1b9d75a49da27762",
+    "plot_route_risk.py": "4b5083e72ddb22fd1e5ebe6329d61120d8c20d7fc6861ecbc43cf2b03d697467",
+    "plot_report_figures.py": "174ced0c41f1f4e896c009aeb2b5fec6278ba6740bcc7c63972d0c8d52328bd4",
+    "case_studies.py": "4061998ea2553ec5b74b38f6fb80b8689fd6db61e74cc5468af1ebf3c03822c0",
+    "summarize_cases.py": "13d135553ce50ea677dd4b721ea2fdd9d6dadec6f99bb9ad21f9dd966ea8bfb3",
+    "make_figure_docx.py": "cc635399db500112ba65eb43204b607a8287d5de34788871222e3e5c021676cc",
+    "make_core_doc.py": "927be2f0b219475e2ef3fb7701f67ba8983195ed97f5d402f8ff63142f78d849",
+    "README.md": "e7675c6efa349db4e4e401ffc906c28f1f690dda2c164f61aa28b5750a4db69d",
+    "requirements.txt": "f834a5ecea8d393e31b22d81118578922d4a177d4a01a9698461dc00d505788a"
+  },
+  "constants": {
+    "HS_THRESHOLDS": [
+      2.0,
+      4.0,
+      6.0,
+      8.0
+    ],
+    "STEEP_THRESHOLDS": [
+      0.02,
+      0.035,
+      0.05,
+      0.07
+    ],
+    "WIND_THRESHOLDS": [
+      10.0,
+      15.0,
+      20.0,
+      25.0
+    ],
+    "DEFAULT_WEIGHTS": [
+      0.5,
+      0.3,
+      0.2
+    ],
+    "RISK_LEVEL_THRESHOLDS": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "SHIP_WEIGHTS": {
+      "container": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "bulk": [
+        0.55,
+        0.25,
+        0.2
+      ],
+      "tanker": [
+        0.45,
+        0.3,
+        0.25
+      ]
+    },
+    "EARTH_RADIUS_KM": 6371.0088,
+    "G": 9.81
+  }
+}

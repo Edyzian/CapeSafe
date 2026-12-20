@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: transparent; font-family: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif; }
+  .wrap { display: flex; gap: 16px; align-items: stretch; padding: 6px 2px; max-width: 630px; }
+  .col { flex: 1; position: relative; }
+  .col .label { font-size: 12px; color: #5b7a99; margin-bottom: 4px; letter-spacing: 0.3px; }
+  .wheel {
+    position: relative; height: 156px; border-radius: 14px;
+    background: rgba(255,255,255,0.72); border: 1px solid #dbe7f3;
+    box-shadow: 0 6px 18px rgba(11,61,99,0.08);
+    overflow: hidden; cursor: grab; user-select: none;
+  }
+  .wheel:active { cursor: grabbing; }
+  .wheel .item {
+    position: absolute; left: 0; right: 0; height: 52px; line-height: 52px;
+    text-align: center; font-variant-numeric: tabular-nums;
+    color: #9fb3c6; font-size: 20px; transition: all 140ms ease;
+  }
+  .wheel .item.mid { color: #0b3d63; font-size: 26px; font-weight: 700; }
+  .wheel .item input {
+    width: 72%; height: 38px; text-align: center; font-size: 24px; font-weight: 700;
+    color: #0b3d63; border: 1px solid #0b3d63; border-radius: 10px;
+    background: #fff; outline: none;
+  }
+  .wheel .hl {
+    position: absolute; left: 10px; right: 10px; top: 52px; height: 52px;
+    background: rgba(226,238,247,0.55); border-radius: 10px; z-index: 0;
+  }
+  .wheel .mask-top, .wheel .mask-bot {
+    position: absolute; left: 0; right: 0; height: 50px; pointer-events: none; z-index: 2;
+  }
+  .wheel .mask-top { top: 0; background: linear-gradient(180deg, rgba(246,249,252,0.95), rgba(246,249,252,0)); }
+  .wheel .mask-bot { bottom: 0; background: linear-gradient(0deg, rgba(246,249,252,0.95), rgba(246,249,252,0)); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="col">
+    <div class="label">年份</div>
+    <div class="wheel" id="yearWheel">
+      <div class="hl"></div>
+      <div class="item" id="yearPrev"></div>
+      <div class="item mid" id="yearMid"></div>
+      <div class="item" id="yearNext"></div>
+      <div class="mask-top"></div><div class="mask-bot"></div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="label">月份</div>
+    <div class="wheel" id="monthWheel">
+      <div class="hl"></div>
+      <div class="item" id="monthPrev"></div>
+      <div class="item mid" id="monthMid"></div>
+      <div class="item" id="monthNext"></div>
+      <div class="mask-top"></div><div class="mask-bot"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const state = { year: 2025, month: 1, yearMin: 2016, yearMax: 2025 };
+  let editing = null;
+
+  function post(type, payload) {
+    window.parent.postMessage(Object.assign({ isStreamlitMessage: true, type }, payload || {}), "*");
+  }
+  function sendValue() {
+    post("streamlit:setComponentValue", {
+      value: { year: state.year, month: state.month },
+      dataType: "json",
+    });
+  }
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function yearOf(v) { return clamp(v, state.yearMin, state.yearMax); }
+  function yearShown(v) { return (v < state.yearMin || v > state.yearMax) ? "" : v; }
+  function monthOf(v) { return ((v - 1 + 12) % 12) + 1; }
+
+  function render() {
+    const yPrev = document.getElementById("yearPrev");
+    const yMid = document.getElementById("yearMid");
+    const yNext = document.getElementById("yearNext");
+    const mPrev = document.getElementById("monthPrev");
+    const mMid = document.getElementById("monthMid");
+    const mNext = document.getElementById("monthNext");
+    yPrev.textContent = yearShown(state.year - 1);
+    yNext.textContent = yearShown(state.year + 1);
+    mPrev.textContent = monthOf(state.month - 1);
+    mNext.textContent = monthOf(state.month + 1);
+    yMid.textContent = state.year;
+    mMid.textContent = state.month;
+    position();
+  }
+
+  function position() {
+    const put = (id, offset) => {
+      const el = document.getElementById(id);
+      el.style.top = (52 + offset * 52) + "px";
+    };
+    put("yearPrev", -1); put("yearMid", 0); put("yearNext", 1);
+    put("monthPrev", -1); put("monthMid", 0); put("monthNext", 1);
+  }
+
+  function attachWheel(el, kind) {
+    el.addEventListener("wheel", (ev) => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      const dir = ev.deltaY > 0 ? 1 : -1;
+      if (kind === "year") state.year = yearOf(state.year + dir);
+      else state.month = monthOf(state.month + dir);
+      render(); sendValue();
+    }, { passive: false });
+  }
+
+  function attachClick(midId, prevId, nextId, kind) {
+    const mid = document.getElementById(midId);
+    const prev = document.getElementById(prevId);
+    const next = document.getElementById(nextId);
+    mid.addEventListener("click", () => startEdit(mid, kind));
+    prev.addEventListener("click", () => { step(kind, -1); });
+    next.addEventListener("click", () => { step(kind, 1); });
+  }
+
+  function step(kind, dir) {
+    if (kind === "year") state.year = yearOf(state.year + dir);
+    else state.month = monthOf(state.month + dir);
+    render(); sendValue();
+  }
+
+  function startEdit(el, kind) {
+    if (editing) return;
+    editing = kind;
+    const input = document.createElement("input");
+    input.type = "number";
+    input.value = kind === "year" ? state.year : state.month;
+    input.min = kind === "year" ? state.yearMin : 1;
+    input.max = kind === "year" ? state.yearMax : 12;
+    el.textContent = "";
+    el.appendChild(input);
+    input.focus();
+    input.select();
+    const commit = () => {
+      if (!editing) return;
+      const v = parseInt(input.value, 10);
+      if (!isNaN(v)) {
+        if (kind === "year") state.year = yearOf(v);
+        else state.month = monthOf(v);
+      }
+      editing = null;
+      render(); sendValue();
+    };
+    input.addEventListener("blur", commit);
+    input.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter") { ev.preventDefault(); input.blur(); }
+      if (ev.key === "Escape") { editing = null; render(); }
+    });
+  }
+
+  attachWheel(document.getElementById("yearWheel"), "year");
+  attachWheel(document.getElementById("monthWheel"), "month");
+  attachClick("yearMid", "yearPrev", "yearNext", "year");
+  attachClick("monthMid", "monthPrev", "monthNext", "month");
+
+  let initialized = false;
+  window.addEventListener("message", (event) => {
+    const data = event.data;
+    if (!data || data.type !== "streamlit:render") return;
+    const args = data.args || {};
+    if (!initialized) {
+      const value = args.default || args.value || {};
+      state.year = yearOf(parseInt(value.year, 10) || 2025);
+      state.month = monthOf(parseInt(value.month, 10) || 1);
+      initialized = true;
+    }
+    if (args.yearMin) state.yearMin = parseInt(args.yearMin, 10);
+    if (args.yearMax) state.yearMax = parseInt(args.yearMax, 10);
+    render();
+  });
+
+  render();
+  position();
+  function sendHeight() {
+    const h = Math.ceil(document.body.scrollHeight) || 190;
+    post("streamlit:setFrameHeight", { height: h });
+  }
+  sendHeight();
+  setTimeout(sendHeight, 150);
+  setTimeout(sendHeight, 600);
+  post("streamlit:componentReady", { apiVersion: 1 });
+})();
+</script>
+</body>
+</html>

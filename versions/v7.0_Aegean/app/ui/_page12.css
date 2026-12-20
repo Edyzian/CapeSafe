@@ -1,0 +1,932 @@
+/* ==========================================================================
+   CapeSafe v7.0 · 页面 ① 海况监测 / ② 极端海况识别 / 事件新闻子页 专用样式
+   - 只使用 --cs-* 主题变量；数据色（0–8 标准色 / 红区）不随主题变化
+   - 与 _base.css 的卡片、KPI、色标、表格、原生控件样式配套使用
+   ========================================================================== */
+
+/* ---------- 筛选栏右侧切片说明 ---------- */
+.cs-filter-aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-height: 40px;
+  padding: 2px 0 1px;
+}
+.cs-filter-aside-kicker {
+  font-family: var(--cs-font-mono);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--cs-accent);
+}
+.cs-filter-aside-value {
+  font-family: var(--cs-font-num);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cs-ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cs-filter-aside-note {
+  font-size: 10px;
+  line-height: 1.45;
+  color: var(--cs-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- 地图卡片底部：色标 + 注记 ---------- */
+.cs-map-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 2px;
+}
+.cs-map-foot-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+}
+.cs-map-caption {
+  font-size: 10px;
+  line-height: 1.6;
+  color: var(--cs-muted);
+  max-width: 640px;
+}
+.cs-map-foot-row .cs-chip-row {
+  flex-shrink: 0;
+}
+
+/* 让地图卡片内的元素更紧凑：色标紧贴地图 */
+.st-key-card_map,
+.st-key-card_extreme_map,
+.st-key-card_timeline {
+  gap: 0.4rem !important;
+}
+.st-key-card_map [data-testid="stPlotlyChart"],
+.st-key-card_extreme_map [data-testid="stPlotlyChart"],
+.st-key-card_timeline [data-testid="stPlotlyChart"] {
+  margin-top: -2px;
+}
+
+/* ---------- ① 玫瑰卡 ---------- */
+.cs-rose-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 2px;
+}
+.cs-rose-foot .cs-inline-stats {
+  gap: 8px 20px;
+}
+.cs-rose-note,
+.cs-var-note,
+.cs-event-caveat,
+.cs-event-cta-note,
+.cs-news-search-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 10px;
+  line-height: 1.65;
+  color: var(--cs-muted);
+}
+.cs-rose-note .ms,
+.cs-var-note .ms,
+.cs-event-caveat .ms,
+.cs-event-cta-note .ms {
+  font-size: 14px !important;
+  color: var(--cs-accent);
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+
+/* ---------- ① 本月速读 ---------- */
+.cs-insight {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.cs-insight-lead {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--cs-ink-soft);
+}
+.cs-insight-lead b {
+  color: var(--cs-ink);
+  font-family: var(--cs-font-num);
+  font-weight: 600;
+  font-size: 14px;
+}
+.cs-dist {
+  border: 1px solid var(--cs-line);
+  border-radius: var(--cs-radius-md);
+  background: var(--cs-card-alt);
+  padding: 10px 12px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.cs-dist-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: var(--cs-font-mono);
+  color: var(--cs-muted);
+}
+.cs-dist-head span:last-child {
+  font-family: var(--cs-font-num);
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 9.5px;
+  white-space: nowrap;
+}
+.cs-dist-bar {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  height: 11px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--cs-line) 55%, transparent);
+}
+.cs-dist-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  min-width: 2px;
+  transition: width 0.3s ease;
+}
+.cs-dist-keys {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 11px;
+  font-size: 9.5px;
+  color: var(--cs-muted);
+  line-height: 1.5;
+}
+.cs-dist-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.cs-dist-key i {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.cs-dist-key b {
+  font-family: var(--cs-font-num);
+  font-weight: 600;
+  color: var(--cs-ink-soft);
+  margin-left: 1px;
+}
+.cs-insight-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.cs-insight-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: var(--cs-ink-soft);
+}
+.cs-insight-points li .ms {
+  font-size: 15px !important;
+  color: var(--cs-accent);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+.cs-insight-points li b {
+  color: var(--cs-ink);
+  font-weight: 600;
+}
+.cs-var-note {
+  padding-top: 8px;
+  border-top: 1px dashed var(--cs-line);
+}
+
+/* ---------- ② 固定 0–8 色标 + 阈值打点 ---------- */
+.cs-ext-scale {
+  width: 100%;
+}
+/* 色标说明保留小写单位 s（基础样式的 uppercase 会把 20 s 变成 20 S） */
+.st-key-card_map .cs-scale-note,
+.st-key-card_extreme_map .cs-scale-note,
+.st-key-card_news_scale .cs-scale-note {
+  text-transform: none;
+  letter-spacing: 0.06em;
+}
+.cs-ext-scale .cs-scale-strip {
+  position: relative;
+}
+.cs-thr-axis {
+  position: relative;
+  height: 24px;
+  margin-top: 7px;
+}
+.cs-thr-pin {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--cs-danger) 42%, var(--cs-line));
+  background: color-mix(in srgb, var(--cs-danger) 9%, var(--cs-card));
+  color: var(--cs-danger);
+  font-family: var(--cs-font-num);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.cs-thr-pin i {
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 5px solid var(--cs-danger);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* ---------- ② 事件新闻台 ---------- */
+.cs-event-brief {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cs-event-brief-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.cs-event-id {
+  font-family: var(--cs-font-display);
+  font-size: 1.16rem;
+  font-weight: 700;
+  color: var(--cs-ink);
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+}
+.cs-event-id small {
+  font-family: var(--cs-font-num);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--cs-muted);
+  letter-spacing: 0;
+}
+.cs-event-rank {
+  font-family: var(--cs-font-mono);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cs-danger);
+  border: 1px solid color-mix(in srgb, var(--cs-danger) 32%, var(--cs-line));
+  border-radius: 999px;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+.cs-event-lead {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--cs-ink-soft);
+}
+.cs-event-lead b {
+  color: var(--cs-ink);
+  font-family: var(--cs-font-num);
+  font-weight: 600;
+  font-size: 13.5px;
+}
+.cs-event-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.cs-event-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 1px solid var(--cs-line);
+  border-radius: var(--cs-radius-sm);
+  background: var(--cs-card-alt);
+  min-width: 0;
+}
+.cs-event-fact span {
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  color: var(--cs-muted);
+  line-height: 1.4;
+}
+.cs-event-fact b {
+  font-family: var(--cs-font-num);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--cs-ink);
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.cs-event-overview {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.75;
+  color: var(--cs-ink-soft);
+}
+.cs-event-overview b {
+  color: var(--cs-ink);
+  font-weight: 600;
+}
+.cs-event-caveat {
+  padding: 8px 10px;
+  border-radius: var(--cs-radius-sm);
+  background: var(--cs-card-alt);
+  border: 1px dashed var(--cs-line);
+}
+.cs-event-cta-note {
+  margin-top: -1px;
+}
+.st-key-card_event_desk [data-testid="stButton"] {
+  margin-top: 1px;
+}
+.st-key-card_event_desk [data-testid="stButton"] > button {
+  min-height: 40px !important;
+  border-radius: var(--cs-radius-sm) !important;
+}
+
+/* ---------- ② 月内最恶劣时次排序 ---------- */
+.cs-rank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.cs-rank-row {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 11px 12px;
+  border: 1px solid var(--cs-line);
+  border-radius: var(--cs-radius-sm);
+  background: var(--cs-card-alt);
+}
+.cs-rank-row:first-child {
+  border-color: color-mix(in srgb, var(--cs-danger) 32%, var(--cs-line));
+  background: color-mix(in srgb, var(--cs-danger) 6%, var(--cs-card));
+}
+.cs-rank-no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--cs-card);
+  border: 1px solid var(--cs-line-strong);
+  font-family: var(--cs-font-num);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cs-ink-soft);
+}
+.cs-rank-row:first-child .cs-rank-no {
+  background: var(--cs-danger);
+  border-color: var(--cs-danger);
+  color: #FFFFFF;
+}
+.cs-rank-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.cs-rank-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cs-rank-head b {
+  font-family: var(--cs-font-num);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cs-ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cs-rank-head span {
+  font-size: 9px;
+  color: var(--cs-muted);
+  white-space: nowrap;
+}
+.cs-rank-bar {
+  height: 5px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--cs-line) 60%, transparent);
+  overflow: hidden;
+}
+.cs-rank-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--cs-accent), var(--cs-danger));
+}
+.cs-rank-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  min-width: 42px;
+}
+.cs-rank-stat b {
+  font-family: var(--cs-font-num);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--cs-ink);
+  font-variant-numeric: tabular-nums;
+}
+.cs-rank-stat span {
+  font-size: 8.5px;
+  letter-spacing: 0.03em;
+  color: var(--cs-muted);
+  white-space: nowrap;
+}
+
+/* ---------- 事件新闻子页 ---------- */
+.cs-news-head {
+  margin-bottom: 2px;
+}
+.cs-news-crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--cs-font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cs-muted);
+  margin-bottom: 9px;
+}
+.cs-news-crumb span:first-child {
+  color: var(--cs-accent);
+}
+.cs-news-crumb span[aria-hidden] {
+  opacity: 0.55;
+}
+.st-key-news_head [data-testid="stButton"] > button {
+  min-height: 40px !important;
+}
+.cs-news-brief {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cs-news-lead {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: var(--cs-ink-soft);
+}
+.cs-news-lead b {
+  color: var(--cs-ink);
+  font-family: var(--cs-font-num);
+  font-weight: 600;
+  font-size: 14.5px;
+}
+.cs-news-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.cs-news-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 11px;
+  border: 1px solid var(--cs-line);
+  border-radius: var(--cs-radius-sm);
+  background: var(--cs-card-alt);
+  min-width: 0;
+}
+.cs-news-fact span {
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  color: var(--cs-muted);
+  line-height: 1.4;
+}
+.cs-news-fact b {
+  font-family: var(--cs-font-num);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cs-ink);
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.cs-news-narrative {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--cs-line);
+}
+.cs-news-narrative p {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.75;
+  color: var(--cs-ink-soft);
+}
+.cs-news-narrative b {
+  color: var(--cs-ink);
+  font-weight: 600;
+}
+.cs-news-search-note {
+  margin: 0 0 10px;
+}
+.cs-news-links {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.cs-news-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border: 1px solid var(--cs-line);
+  border-radius: var(--cs-radius-sm);
+  background: var(--cs-card-alt);
+  color: var(--cs-ink);
+  text-decoration: none;
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+}
+.cs-news-link:hover {
+  border-color: var(--cs-accent);
+  background: color-mix(in srgb, var(--cs-accent-soft) 62%, var(--cs-card));
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+.cs-news-link-no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 1px solid var(--cs-line-strong);
+  background: var(--cs-card);
+  font-family: var(--cs-font-mono);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--cs-accent);
+}
+.cs-news-link--source .cs-news-link-no {
+  color: var(--cs-danger);
+  border-color: color-mix(in srgb, var(--cs-danger) 34%, var(--cs-line));
+}
+.cs-news-link-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.cs-news-link-body b {
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--cs-ink);
+  overflow-wrap: anywhere;
+}
+.cs-news-link-body small {
+  font-family: var(--cs-font-mono);
+  font-size: 8px;
+  letter-spacing: 0.05em;
+  color: var(--cs-muted);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.cs-news-link-arrow {
+  font-size: 15px !important;
+  color: var(--cs-muted);
+  flex-shrink: 0;
+  transition: color 0.16s ease, transform 0.16s ease;
+}
+.cs-news-link:hover .cs-news-link-arrow {
+  color: var(--cs-accent);
+  transform: translate(1px, -1px);
+}
+.cs-news-subhead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 0 7px;
+  font-family: var(--cs-font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cs-muted);
+}
+.cs-news-subhead .ms {
+  font-size: 13px !important;
+  color: var(--cs-accent);
+}
+.cs-news-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 6px;
+  margin-top: 11px;
+  font-size: 9.5px;
+  color: var(--cs-muted);
+  line-height: 1.6;
+}
+.cs-news-keywords > span:first-child {
+  font-family: var(--cs-font-mono);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-right: 1px;
+}
+.cs-news-keywords .cs-chip {
+  font-size: 9px;
+  padding: 3px 8px;
+}
+.cs-news-scale {
+  margin-bottom: 6px;
+}
+.st-key-card_news_scale [data-testid="stButton"] > button {
+  min-height: 40px !important;
+  border-radius: var(--cs-radius-sm) !important;
+  margin-top: 3px;
+}
+.st-key-card_news_scale .cs-event-cta-note {
+  margin-top: 7px;
+}
+.cs-news-method {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 11px;
+  line-height: 1.75;
+  color: var(--cs-ink-soft);
+}
+.cs-news-method b {
+  color: var(--cs-ink);
+  font-weight: 600;
+}
+.st-key-card_news_empty {
+  margin-top: 4px;
+}
+.st-key-card_news_empty [data-testid="stButton"] > button {
+  min-height: 40px !important;
+}
+
+/* ---------- ② 月内最恶劣时次：摘要三格 ---------- */
+.cs-worst-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 1px;
+}
+.cs-worst-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 9px 10px;
+  border: 1px solid var(--cs-line);
+  border-radius: var(--cs-radius-sm);
+  background: var(--cs-card-alt);
+  min-width: 0;
+}
+.cs-worst-stat b {
+  font-family: var(--cs-font-num);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--cs-ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cs-worst-stat b small {
+  font-family: var(--cs-font-sans);
+  font-size: 9px;
+  font-weight: 500;
+  color: var(--cs-muted);
+  margin-left: 3px;
+}
+.cs-worst-stat span {
+  font-size: 8.5px;
+  line-height: 1.45;
+  color: var(--cs-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- 等高列：主区与第二屏左右卡底部对齐（卡片自然铺满所在列） ---------- */
+.st-key-map_main [data-testid="stColumn"],
+.st-key-extreme_main [data-testid="stColumn"],
+.st-key-extreme_row2 [data-testid="stColumn"] {
+  display: flex;
+  flex-direction: column;
+}
+.st-key-map_main [data-testid="stColumn"] > [data-testid="stVerticalBlock"],
+.st-key-extreme_main [data-testid="stColumn"] > [data-testid="stVerticalBlock"],
+.st-key-extreme_row2 [data-testid="stColumn"] > [data-testid="stVerticalBlock"] {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.st-key-map_main [data-testid="stColumn"] > [data-testid="stVerticalBlock"] > [data-testid="stLayoutWrapper"]:last-child,
+.st-key-extreme_main [data-testid="stColumn"] > [data-testid="stVerticalBlock"] > [data-testid="stLayoutWrapper"]:last-child,
+.st-key-extreme_row2 [data-testid="stColumn"] > [data-testid="stVerticalBlock"] > [data-testid="stLayoutWrapper"]:last-child {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.st-key-map_main [data-testid="stColumn"] > [data-testid="stVerticalBlock"] > [data-testid="stLayoutWrapper"]:last-child > [class*="st-key-card_"],
+.st-key-extreme_main [data-testid="stColumn"] > [data-testid="stVerticalBlock"] > [data-testid="stLayoutWrapper"]:last-child > [class*="st-key-card_"],
+.st-key-extreme_row2 [data-testid="stColumn"] > [data-testid="stVerticalBlock"] > [data-testid="stLayoutWrapper"]:last-child > [class*="st-key-card_"] {
+  flex: 1 1 auto;
+}
+.st-key-card_worst_times .cs-card-foot {
+  margin-top: auto;
+}
+
+/* ---------- 页面级密度微调（仅 ① ② / 新闻子页；保持与总览同一套设计语言） ---------- */
+body:has(.st-key-map_main) .st-key-page_frame,
+body:has(.st-key-extreme_main) .st-key-page_frame,
+body:has(.st-key-news_head) .st-key-page_frame {
+  padding-top: 22px;
+  gap: 0.82rem !important;
+}
+body:has(.st-key-map_main) .cs-page-head,
+body:has(.st-key-extreme_main) .cs-page-head,
+body:has(.st-key-news_head) .cs-page-head {
+  padding-top: 8px;
+  padding-bottom: 2px;
+}
+body:has(.st-key-map_main) .cs-page-head h1,
+body:has(.st-key-extreme_main) .cs-page-head h1,
+body:has(.st-key-news_head) .cs-page-head h1 {
+  margin: 8px 0 7px;
+}
+body:has(.st-key-map_main) .cs-tag-row,
+body:has(.st-key-extreme_main) .cs-tag-row,
+body:has(.st-key-news_head) .cs-tag-row {
+  margin-top: 10px;
+}
+body:has(.st-key-map_main) .cs-kpi,
+body:has(.st-key-extreme_main) .cs-kpi {
+  padding: 11px 15px 10px;
+}
+body:has(.st-key-map_main) .cs-kpi-value,
+body:has(.st-key-extreme_main) .cs-kpi-value {
+  margin-top: 6px;
+  font-size: clamp(1.6rem, 2.15vw, 1.98rem);
+}
+body:has(.st-key-map_main) .cs-kpi-hint,
+body:has(.st-key-extreme_main) .cs-kpi-hint {
+  margin-top: 5px;
+}
+.st-key-filter_map,
+.st-key-filter_extreme {
+  padding: 9px 16px 8px !important;
+}
+.st-key-filter_map [data-testid="stSelectbox"] .react-aria-ComboBox > div,
+.st-key-filter_extreme [data-testid="stSelectbox"] .react-aria-ComboBox > div {
+  min-height: 36px;
+}
+.st-key-filter_map [data-testid="stSelectbox"] input,
+.st-key-filter_extreme [data-testid="stSelectbox"] input {
+  padding: 6px 8px 6px 11px !important;
+}
+[class*="st-key-card_"] {
+  padding: 15px 18px 13px;
+}
+.st-key-card_event_desk {
+  gap: 0.42rem !important;
+}
+.cs-event-brief {
+  gap: 8px;
+}
+.cs-event-facts {
+  gap: 6px;
+}
+.cs-event-overview {
+  line-height: 1.7;
+}
+.cs-event-caveat {
+  padding: 7px 9px;
+}
+.cs-insight {
+  gap: 9px;
+}
+.cs-dist {
+  padding: 8px 11px;
+  gap: 6px;
+}
+.cs-insight-points {
+  gap: 5px;
+}
+.cs-insight-points li {
+  font-size: 11px;
+  line-height: 1.65;
+}
+.cs-rose-foot {
+  gap: 8px;
+}
+.cs-rose-note,
+.cs-var-note {
+  font-size: 9.5px;
+  line-height: 1.55;
+}
+.cs-var-note {
+  padding-top: 7px;
+}
+
+/* ---------- 响应式：主区/新闻头在窄屏改为上下堆叠 ---------- */
+@media (max-width: 980px) {
+  .st-key-map_main [data-testid="stHorizontalBlock"],
+  .st-key-extreme_main [data-testid="stHorizontalBlock"],
+  .st-key-extreme_row2 [data-testid="stHorizontalBlock"],
+  .st-key-news_main [data-testid="stHorizontalBlock"],
+  .st-key-news_head [data-testid="stHorizontalBlock"] {
+    flex-wrap: wrap;
+    row-gap: 14px;
+  }
+  .st-key-map_main [data-testid="stColumn"],
+  .st-key-extreme_main [data-testid="stColumn"],
+  .st-key-extreme_row2 [data-testid="stColumn"],
+  .st-key-news_main [data-testid="stColumn"],
+  .st-key-news_head [data-testid="stColumn"] {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  .st-key-news_head [data-testid="stButton"] > button {
+    width: 100%;
+  }
+}
+@media (max-width: 760px) {
+  .cs-event-facts,
+  .cs-news-facts {
+    grid-template-columns: 1fr;
+  }
+  .cs-rank-row {
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+  }
+  .cs-rank-stat:last-child {
+    display: none;
+  }
+  .cs-filter-aside {
+    display: none;
+  }
+  .cs-map-foot-row {
+    flex-direction: column;
+  }
+  .cs-thr-pin {
+    font-size: 8px;
+    padding: 2px 5px;
+  }
+}

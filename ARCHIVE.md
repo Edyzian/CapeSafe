@@ -3,7 +3,7 @@
 - **仓库**：<https://github.com/Edyzian/CapeSafe>
 - **归档日期**：2026-12-20
 - **归档范围**：当前工作区可恢复的 CapeSafe 历版源码、启动脚本、技术文档与截图
-- **统计**：823 个文件，约 222.5 MiB（未压缩）；最大文件如下
+- **统计**：912 个文件，约 223.1 MiB（未压缩）；最大文件如下
 
 - `versions/v7.6/app/static/fonts/NotoSerifSC-VF.ttf` — 23.97 MiB
 - `versions/v7.5/app/static/fonts/NotoSerifSC-VF.ttf` — 23.97 MiB
@@ -29,6 +29,8 @@
 | `legacy/12-08_数据应用` | `_ref/le1208/CapeSafe-Portable/app` | 数据读取原型 |
 | `legacy/12-09_数据交接工具` | `_ref2/le1209/十年风浪清洁数据_2016-2025` | 清洁数据合并/质控原型 |
 | `legacy/12-10_模块` | `_ref3/le_compare`、`le_route`、`hou`、`ran` | 模块化原型 |
+| `legacy/12-09_算法便携包` | `_ref2/ran1209/CapeSafe_Portable_2026-12-09` | B 组算法 v0.2、预览界面、脚本与算法文档 |
+| `legacy/版本升级脚本` | `_patch/bump_v*.py`、`v*.py` | v1.0→v5.9 版本/页面升级补丁脚本 |
 
 ## 过滤规则
 
@@ -37,7 +39,7 @@
 - 目录：`cache/`、`__pycache__/`、`.staging/`、`.venv/`、`python/`、`runtime/`、`node_modules/`；
 - 数据：`data/raw/`、`data/clean/`、`data/out/` 的 `.nc`、`.npz`（`data/geo` 底图除外）；
 - 文件类型：`.docx`、`.pdf`、`.pptx`、`.mp4`、`.zip`、`.7z`、`.pyc`、`.log`、`.exe`、`.dll`、`.pyd`、`.woff`；
-- 内部/个人材料：`报告/`、`reference/`、`走查记录*`、`验收报告*`、`发群消息.md`、`自测记录.txt`、`启动日志.txt`；
+- 内部/个人材料：`报告/`、`reference/`、`走查记录*`、`验收报告*`、`发群消息.md`、`自测记录.txt`、`启动日志.txt`、`credentials.toml`、`.apptest.py`；
 - 其他：`参考对照` 中的大文件在 `legacy/12-08_数据应用` 仅保留小型 CSV/MD；`runtime` 下大文件全部排除。
 
 保留：
@@ -50,17 +52,26 @@
 - `static/` 字体（界面必需）与 v7.6 完整页面截图；
 - 早期原型目录中的源码与说明。
 
-## 未归档/缺失版本
+## 6.8 以前归档与缺失说明
 
-- v6.9、v7.0、v7.1、v7.2（单主题夜航指挥台迭代）源码不在本机；
-- v7.2 双主题版、Abyss/Aegean 初始双主题版（8511/8512）源码不在本机；
-  v7.3 变更说明明确写其基于 `CapeSafe_v7.2_双主题_2026-12-14` 升级；
-- v0.3–v0.6、v0.8–v1.2 的完整代码未保留（仅 v0.4–v1.2 变更说明随 v6.8/v2.7 的 docs 保存）；
+已归档的 6.8 以前材料：
+
+- 完整/阶段代码：`versions/v2.7`、`versions/12-09_地图页`、`versions/12-08_骨架`、
+  `legacy/12-09_算法便携包`（B 组算法 v0.2）、`legacy/12-08_数据应用`、
+  `legacy/12-09_数据交接工具`、`legacy/12-10_模块`；
+- 资料与历史：`legacy/v0.7_资料`、`legacy/版本升级脚本`（v1.0→v5.9 补丁）、
+  v0.4–v1.2 变更说明（在 v6.8/v2.7 的 docs 中）。
+
+未归档/缺失：
+
+- v0.3–v0.6、v0.8–v1.2：没有完整源码快照（只有文档/截图/补丁脚本）；
+- v1.0–v2.6、v2.8–v6.7：原项目 `capesafe` 持续原地升级到 v6.8，没有独立完整目录；
+- v6.9、v7.0、v7.1、v7.2（单主题迭代）以及 v7.2 双主题版、Abyss/Aegean 初始双主题版（8511/8512）源码不在本机；
 - 本机无完整离线包入仓：原始数据、便携 Python、缓存、离线 ZIP、答辩/软著/报告/视频均未上传。
 
 ## 完整性校验（仓库侧）
 
-- 文件数：823；未压缩大小约 222.5 MiB；
+- 文件数：912；未压缩大小约 223.1 MiB；
 - 无 `.nc` 大文件、无 `.docx/.pdf/.pptx/.mp4/.zip`、无 `__pycache__`/`cache`；
 - 每个版本保留原 `变更说明.md`、`使用说明.txt`（如有）与源码；新增 `VERSION.md` 说明来源与缺失项。
 - 如需重新生成完整可运行环境：使用对应离线交付包中的 `python/`、`app/data/raw`、`app/data/clean`、

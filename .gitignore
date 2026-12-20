@@ -19,3 +19,5 @@ python/
 runtime/
 启动日志.txt
 *.log
+credentials.toml
+.apptest.py

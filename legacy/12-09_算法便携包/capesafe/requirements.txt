@@ -1,0 +1,29 @@
+# CapeSafe 运行依赖
+
+# 安装（清华镜像）：
+#   pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+
+# --- 算法与数据处理（B 组必需） ---
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+xarray>=2023.10
+pyarrow>=14.0
+
+# --- 读取真实 CMEMS NetCDF（2026-12-08 数据交付后新增） ---
+# 说明：Windows 中文路径下 netCDF4 库会报 FileNotFoundError，
+# 因此 B 组统一用 h5netcdf（底层 h5py）读取；netCDF4 仅作后备。
+h5py>=3.10
+h5netcdf>=1.3
+netCDF4>=1.6
+
+# --- 图件与界面（C 组 / 队长） ---
+matplotlib>=3.8
+plotly>=5.18
+streamlit>=1.31
+
+# 说明：
+# * 单元测试只依赖 numpy；读写 CSV 统计表需要 pandas；DataArray 分支需要 xarray；
+# * 合成样本场与演示图需要 xarray + matplotlib；
+# * 读真实数据（core/cmems.py）需要 h5py + h5netcdf；
+# * streamlit / plotly 是界面层依赖，B 组本地跑测试与出图不需要它们。

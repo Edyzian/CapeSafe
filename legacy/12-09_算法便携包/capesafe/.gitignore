@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# 数据与缓存（体积大、可重新生成，不入库）
+cache/
+data/raw/
+data/CapeSafe_CMEMS海浪_2016-2025/
+*.nc
+*.parquet
+
+# 本机临时文件
+*.tmp
+.DS_Store
+Thumbs.db
